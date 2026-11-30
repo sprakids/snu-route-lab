@@ -16,6 +16,19 @@
 
 길찾기와 지도는 설치 없이 열립니다. 지도 위의 점은 컴퓨터가 계산한 학생 이동의 일부를 보여줍니다. 2026년 11월 27일 기준 공개 지도와 길찾기의 대기시간 예측에는 **V12**가 쓰입니다. 이 저장소에서는 이후에 만든 **연구 후보 R261127183058**의 실험 결과까지 읽을 수 있습니다. [공개 지도 버전 기록](shuttle_analysis/261125170855/publication/live_http.json) · [길찾기 적용 기록](shuttle_analysis/261125170855/routing_app_checks/network_production_2026-11-27.json)
 
+## 사이트 코드를 받아 내 컴퓨터에서 열기
+
+GitHub의 **Code → Download ZIP**으로 저장소를 받아 압축을 풀거나 Git으로 복제하세요. 웹사이트의 화면, 길찾기 계산 자료, 월~금 지도 재생 데이터는 이 저장소에 들어 있습니다. Python 3.12가 설치된 Windows에서 이 README가 있는 폴더를 열고, 보고 싶은 사이트의 명령을 PowerShell에 입력하세요.
+
+| 열고 싶은 사이트 | 실행 명령 | 브라우저 주소 |
+|---|---|---|
+| 하교길 길찾기 | `py -3.12 shuttle_analysis/app/server.py --port 8840` | http://127.0.0.1:8840/ |
+| 정식 V12 시뮬레이션 지도 | `py -3.12 shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/serve_local.py` | http://127.0.0.1:8786/ |
+
+두 사이트를 함께 보려면 PowerShell 창을 두 개 여세요. 각 창에서 `Ctrl+C`로 종료합니다. 길찾기의 시간 지정 예측은 동봉된 운행 자료를 사용합니다. 서울시 실시간 버스 정보 등 외부 API를 연결하려면 각 제공처의 발급 키를 서버에 설정하세요. 지도에서 배경 지도를 불러올 때도 인터넷 연결을 사용합니다. [길찾기 서버와 화면 소스](shuttle_analysis/app) · [환경 변수 예시](shuttle_analysis/app/.env.example)
+
+GitHub에서 **시뮬레이션 화면**을 수정하려면 정식 지도 폴더의 `public/V261125170855`를, **길찾기 화면**을 수정하려면 길찾기 폴더의 `static`을 여세요. 길찾기는 배포 때 `build_static.py`로 `public`을 만듭니다. 이전 모형을 선택하면 지도는 별도로 보관한 비교 데이터를 읽습니다. 버스 위치와 혼잡 기록을 모으는 수집기는 Cloudflare Worker로 운영하는 별도 프로그램입니다. [정식 지도와 Vercel 설정](shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855) · [이전 지도 비교 데이터](shuttle_analysis/simulation_viewer_2026-11-07/deployment/supply_data_261110162302_163344) · [버스 관측 수집기](shuttle_analysis/collector)
+
 ## 학생 한 명의 하교는 어떻게 계산하나요?
 
 이 연구에서 **‘윗공대’**는 관악캠퍼스 높은 쪽의 300·301·302동 일대를 가리킵니다. 301동이 **제1공학관**, 302동이 **제2공학관**입니다. 두 건물 근처에는 각각 건물 이름을 딴 버스 정류장이 있습니다. **행정관**은 서울대입구역이나 대학동으로 가는 학교 셔틀을 타는 곳입니다. 서울대입구역은 학교 정문에서 더 이동해야 닿는 지하철역입니다. [캠퍼스 건물 자료](shuttle_analysis/course_demand_2026-11-06/sources/campus_buildings.json) · [셔틀 운행 조사](shuttle_analysis/operation_plans_2026-11-01/세부배치시간_조사결과.md)
