@@ -22,7 +22,7 @@ def main():
     parser=ArgumentParser(description=__doc__)
     parser.add_argument("parts_folder",type=Path,help="Folder containing downloaded work-*.zip files")
     parser.add_argument("--prefix",action="append",default=[],help="Only restore paths starting with this project-relative prefix")
-    parser.add_argument("--inputs",choices=[s+"-"+d for s in ("peak","regular") for d in ("mon","tue","wed","thu","fri")],help="Restore only files read to calculate this V13 weekday and timetable")
+    parser.add_argument("--inputs",choices=[s+"-"+d for s in ("peak","regular") for d in ("mon","tue","wed","thu","fri")],help="Restore only files read to calculate this research model weekday and timetable")
     parser.add_argument("--list",action="store_true",help="List required archive parts without writing files")
     args=parser.parse_args()
     needed=None

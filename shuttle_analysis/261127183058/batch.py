@@ -21,7 +21,7 @@ def replay(job):
         if all((folder/name).exists() for name in required):return
         # Earlier research runs keep their summary after the detailed output is pruned.
         with TemporaryDirectory(prefix="snu-r-replay-") as tmp:
-            subprocess.run([sys.executable,str(HERE/"v13.py"),*job,"--output",tmp],check=True)
+            subprocess.run([sys.executable,str(HERE/"r_model.py"),*job,"--output",tmp],check=True)
             rebuilt=Path(tmp)/"runs"/mode/key
             if json.loads((rebuilt/"summary.json").read_bytes())!=json.loads(summary.read_bytes()):
                 raise ValueError(f"Regenerated run disagrees with the archived summary: {job}")
@@ -33,7 +33,7 @@ def replay(job):
                         local.replace(folder/name)
         return
     with (folder / "run.log").open("w", encoding="utf8") as log:
-        entry = "capture_inputs.py" if mode=="V13" else "v13.py"
+        entry = "capture_inputs.py" if mode=="R261127183058" else "r_model.py"
         result = subprocess.run([sys.executable, str(HERE/entry), *job], stdout=log, stderr=subprocess.STDOUT)
     if result.returncode:
         raise RuntimeError(f"{job} failed; see {folder/'run.log'}")
@@ -48,6 +48,6 @@ if __name__ == "__main__":
         jobs = [(d,"peak",m) for m in ("r20","r40","r20g10","r40g10","r40g20") for d in ("wed","thu")]
         jobs.append(("tue","peak","r0"))
     else:
-        jobs = [(d,s,"V13") for d in ("mon","tue","wed","thu","fri") for s in ("peak","regular")]
+        jobs = [(d,s,"R261127183058") for d in ("mon","tue","wed","thu","fri") for s in ("peak","regular")]
     with ThreadPoolExecutor(args.workers) as pool:
         list(pool.map(replay,jobs))

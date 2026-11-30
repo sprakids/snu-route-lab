@@ -75,13 +75,19 @@ def row(variant, service, metric, key, observed, unit, v11, v12, research):
     return result
 
 
-def field_rows(roots, variant, service, original, claim, clocked):
+def field_rows(roots, variant, service, original, claim, clocked, *, archived_variant=None):
     rows = []
     summaries = {}
     for day in ('mon', 'tue', 'wed'):
-        s = read(case_dir(roots, variant, service, day) / 'summary.json')
+        try:
+            folder = case_dir(roots, variant, service, day)
+        except FileNotFoundError:
+            if archived_variant is None:
+                raise
+            folder = case_dir(roots, archived_variant, service, day)
+        s = read(folder / 'summary.json')
         reference = read(V12 / 'runs/candidate' / f'{service}-{day}' / 'summary.json')
-        check_controls(s, reference, variant, service, day)
+        check_controls(s, reference, folder.parent.name, service, day)
         summaries[day] = s
     for r in original:
         if r['version'] != 'V12' or r['service'] != service:

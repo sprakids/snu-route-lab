@@ -15,6 +15,8 @@ old=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(old)
 load,rows=old.load,old.rows
 MODES=("r0","r20","r40","r20g10","r40g10","r40g20")
+RESEARCH="R"+HERE.name
+ARCHIVED="V13"
 RESERVED={"tue":("20261117",),"wed":("20261118",)}
 scope=load(ROOT/"seoul_boardings_2026-11-10/stop_scope.json")["stops"]
 campus={s["stop_id"] for s in scope if s["zone"] in ("campus_core","campus_annex")}
@@ -27,6 +29,12 @@ def write(path,data):
 def store(name,obj):
     (HERE/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding="utf8")
 
+def research_run(key):
+    current=HERE/"runs"/RESEARCH/key
+    if (current/"summary.json").is_file():
+        return current
+    return HERE/"runs"/ARCHIVED/key
+
 def predict(mode,day):
     key="peak-"+day
     if mode=="V12":
@@ -34,6 +42,8 @@ def predict(mode,day):
         students={int(r["uid"]):dict(r,start=r["old_start"],end_min=-99) for r in rows(ROOT/"261127170244/runs/joint_soft"/key/"inputs.csv.gz")}
     else:
         folder=(PREV/"runs/within"/key if mode=="r0" and day in ("wed","thu") else HERE/"runs"/mode/key)
+        if mode==RESEARCH:
+            folder=research_run(key)
         students={int(r["uid"]):r for r in rows(folder/"students.csv.gz")}
     summary=load(folder/"summary.json")
     assert not any(summary[k] for k in ("capacity_violations","unserved","over20_weight"))
@@ -91,7 +101,7 @@ def final():
                 if m=="outside":net[d,s,h]=v
                 else:obs[d,s,h,m]=v
     out=[];cells=[]
-    for mode in ("V12","r0","V13"):
+    for mode in ("V12","r0",RESEARCH):
         for day in ("tue","wed","thu"):
             p=predict(mode,day)
             for sample,ds in (("fit",old.DATES.get(day,())),("holdout",RESERVED.get(day,()))):
@@ -104,14 +114,14 @@ def final():
                                 cells.append(dict(model=mode,sample=sample,date=d,stop=s,hour=h,direction=m,observed=a,predicted=v,absolute_error=abs(a-v)))
     write("validation.csv",out);write("boardings.csv",cells)
     result={sample:{m:{k:pooled([r for r in out if r["sample"]==sample and r["model"]==m],k)
-        for k in ("primary","first","second","pair_full","other36")} for m in ("V12","r0","V13")} for sample in ("fit","holdout")}
+        for k in ("primary","first","second","pair_full","other36")} for m in ("V12","r0",RESEARCH)} for sample in ("fit","holdout")}
     write("weekday_checks.csv",check_days())
     path=ROOT/"261125170855/comparison_20261127/accuracy"
     sys.path.insert(0,str(path))
     import check_r_regressions as check
     fields=[]
     for s in ("peak","regular"):
-        fields.extend(check.field_rows([HERE/"runs"],"V13",s,*(rows(path/n) for n in ("queue.csv","departures.csv","personal.csv"))))
+        fields.extend(check.field_rows([HERE/"runs"],RESEARCH,s,*(rows(path/n) for n in ("queue.csv","departures.csv","personal.csv")),archived_variant=ARCHIVED))
     write("field.csv",fields)
     store("validation.json",dict(selection=selection["chosen"],errors=result))
     print(json.dumps(result,indent=1),flush=True)
@@ -120,12 +130,13 @@ def check_days():
     result=[]
     for d in ("mon","tue","wed","thu","fri"):
         for s in ("peak","regular"):
-            key=f"{s}-{d}";folder=HERE/"runs/V13"/key
+            key=f"{s}-{d}";folder=research_run(key)
             r=load(folder/"summary.json")
             assert abs(r["daily"]-load(ROOT/"261125170855/runs/candidate"/key/"summary.json")["daily"])<1e-6
             assert not any(r[k] for k in ("capacity_violations","unserved","over20_weight"))
             common=load(folder/"common.json.gz")
-            assert common["data_version"]=="V"+HERE.name
+            expected_id="V"+HERE.name if folder.parent.name==ARCHIVED else RESEARCH
+            assert common["data_version"]==expected_id
             result.append(dict(day=d,service=s,**{k:r[k] for k in ("daily","capacity_violations","unserved","over20_weight","max_continuous_wait")}))
     return result
 

@@ -21,4 +21,4 @@ print(f"{args.date} {args.hour:02}:00~{args.hour+1:02}:00 · 피크 배차 · �
 for (s,d),r in sorted(groups.items()):
     stop={"120000173":"제2공학관","120000174":"제1공학관"}[s]
     direction={"nak":"낙성대","snu":"서울대입구"}[d]
-    print(f"{stop} → {direction} | 카드 {r['observed']}건 | V12 {r['V12']:.1f}건 | V13 {r['V13']:.1f}건 | V13 절대오차 {abs(r['V13']-r['observed']):.1f}건")
+    print(f"{stop} → {direction} | 카드 {r['observed']}건 | V12 {r['V12']:.1f}건 | 연구 후보 R261127183058 {r['R261127183058']:.1f}건 | 후보 절대오차 {abs(r['R261127183058']-r['observed']):.1f}건")
