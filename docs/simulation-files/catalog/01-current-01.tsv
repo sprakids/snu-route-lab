@@ -1,0 +1,43 @@
+경로	기능과 의미	확인 근거	보관 위치
+shuttle_analysis/261208164932/README.md	정식 V13의 범위, 입력 게시일 제한, 예측식과 실행 방법을 설명한다.	제목 관악캠퍼스 시내버스 구간별 차내 인원 · 정식 시뮬레이션 V13	Git
+shuttle_analysis/261208164932/campus.py	교통카드 노선 원장과 캠퍼스 경계로 방향별 승강장과 인접 구간을 식별해 registry.json을 만든다.	정의 inside, degrees, registry, sections, _by_pair, match_edge / 코드에 명시한 파일 VW_KSCC_DH_CARD.csv, registry.json	Git
+shuttle_analysis/261208164932/campus_hours.csv.gz	서울시 자료를 교내와 정문 주변 구간, 날짜, 시간 단위로 정리한 관측 입력이다. 운행 횟수와 재차인원 합계로 차량당 평균을 구한다.	열 day, route, sequence, source_sequence, hour, load, runs, board, load_published	Git
+shuttle_analysis/261208164932/card_check.py	같은 차량과 회차의 승하차 태그로 정류장 통과 시 확인 가능한 차내 인원을 재구성한다.	정의 extract / 코드에 명시한 파일 VW_KSCC_DH_CARD.csv, card_passages.csv, _CARD.csv	Git
+shuttle_analysis/261208164932/card_passages.csv	차량의 태그 확인 방문별 승차, 계속 탄 인원, 출발 후 확인 인원을 기록한다. 정류장 바깥줄은 별도 관측 대상이다.	열 day, route, sequence, origin, first_tag_s, last_tag_s, board, confirmed_board_still_on, confirmed_through	Git
+shuttle_analysis/261208164932/collect.py	서울시 공개 자료에서 구간 재차인원, 승강장 승차와 운행 횟수를 추출하고 자료 게시일을 기록한다.	정의 catalogue, extract, collect / 코드에 명시한 파일 campus_hours.csv.gz, sources.json	Git
+shuttle_analysis/261208164932/forecast.py	날짜와 배차 조건을 받아 선행 승하차 모델을 실행하고 model.predict 결과를 별도의 .city-loads.csv로 쓴다.	정의 main / 코드에 명시한 파일 .city-loads.csv	Git
+shuttle_analysis/261208164932/forecast_20261208.csv	12월 8일을 대상으로 저장한 구간별 예측 예시다. 결과 열과 이력이 없는 칸을 읽어볼 수 있다.	열 model, date, service, route, name, scope, origin, destination, sequence	Git
+shuttle_analysis/261208164932/half_hour/card_bins.csv	카드 태그로 확인한 방문을 시간 칸으로 묶은 비교 입력이다.	열 day, route, sequence, slot, tagged_visits, confirmed_load	Git
+shuttle_analysis/261208164932/half_hour/fetch_cards.py	평가 주간의 T-data 카드 입력을 수집해 시간대 검산을 준비한다.	정의 fetch / 코드에 명시한 파일 sources.json, VW_KSCC_DX_CARD.csv	Git
+shuttle_analysis/261208164932/half_hour/pack.py	상세표의 표본 수와 오차를 다시 계산하고 스프레드시트 입력 및 CSV 다운로드를 준비한다.	정의 rows, numeric, metric / 코드에 명시한 파일 날짜별_30분_상세.csv, 정류장별_30분_오차율.csv, 노선방향별_30분_오차율.csv, 시간대별_전체.csv, quality.json	Git
+shuttle_analysis/261208164932/half_hour/quality.json	카드 자료 재구성의 표본 품질과 처리 범위를 점검할 때 읽는다.	키 route_rows, known_nonzero_seconds, counted_visits, multiple_visits_unique_id, unresolved_direction, long_or_boundary, duplicate_run_sequence, route_sequences_matched	Git
+shuttle_analysis/261208164932/half_hour/reconstruct.py	분 단위 승하차 태그를 정류장 방문으로 연결하고 공개할 집계값을 만든다.	정의 day_offset, seconds, read_source, clusters, visits, main / 코드에 명시한 파일 VW_KSCC_DH_CARD.csv, quality.json, card_bins.csv, _CARD.csv	Git
+shuttle_analysis/261208164932/half_hour/score.py	각 검증일 당시 이용 가능했던 자료로 V13을 다시 평가하고 카드 확인 방문을 30분별로 대조한다.	정의 slot_name, val, Errors, writer, main / 코드에 명시한 파일 날짜별_30분_상세.csv, 공식실적_1시간_교차검산.csv, 정류장별_30분_오차율.csv, 노선방향별_30분_오차율.csv, 시간대별_전체.csv	Git
+shuttle_analysis/261208164932/half_hour/sources.json	시간대별 카드 검산에 사용한 파일의 수집 출처를 확인한다.	배열 6개 / 항목 키 day, file, bytes, sha256, url	Git
+shuttle_analysis/261208164932/half_hour/summary.json	30분 비교표 전체의 집계값과 검증 범위를 요약한다.	키 dates, physical_stops, outgoing_stops, edges, tagged_cells, tagged_visits, headers, coverage	Git
+shuttle_analysis/261208164932/half_hour/workbook.mjs	검증 집계를 조원이 읽을 수 있는 엑셀 통합문서로 구성한다.	정의 sheet	Git
+shuttle_analysis/261208164932/half_hour/결과/공식실적_1시간_교차검산.csv	공식실적_1시간_교차검산 표. 반시간 태그 방문과 예측 또는 공식 한 시간 실적을 검산할 때 쓴다.	열 諛곗감	Git
+shuttle_analysis/261208164932/half_hour/결과/기준배차_정류장시간표.csv	기준배차_정류장시간표 표. 반시간 태그 방문과 예측 또는 공식 한 시간 실적을 검산할 때 쓴다.	열 승강장ID, 승강장	Git
+shuttle_analysis/261208164932/half_hour/결과/날짜별_30분_상세.csv	날짜별_30분_상세 표. 반시간 태그 방문과 예측 또는 공식 한 시간 실적을 검산할 때 쓴다.	열 날짜, 요일, 배차, 노선, 노선ID, 정류장순번, 출발승강장ID, 출발승강장, 다음승강장ID	Git
+shuttle_analysis/261208164932/half_hour/결과/노선방향별_30분_오차율.csv	노선방향별_30분_오차율 표. 반시간 태그 방문과 예측 또는 공식 한 시간 실적을 검산할 때 쓴다.	열 배차, 노선, 노선ID, 정류장순번, 출발승강장ID, 출발승강장, 다음승강장ID, 다음승강장, 30분구간	Git
+shuttle_analysis/261208164932/half_hour/결과/시간대별_전체.csv	시간대별_전체 표. 반시간 태그 방문과 예측 또는 공식 한 시간 실적을 검산할 때 쓴다.	열 배차, 30분구간, 평가한_날짜노선구간30분_칸, 관측일수, 비교한_태그방문수, 확인차내인원합, 칸평균_카드확인_명대, 칸평균_V13_명대, MAE_명대	Git
+shuttle_analysis/261208164932/half_hour/결과/정류장별_30분_오차율.csv	정류장별_30분_오차율 표. 반시간 태그 방문과 예측 또는 공식 한 시간 실적을 검산할 때 쓴다.	열 배차, 승강장ID, 승강장, 30분구간, 평가한_날짜노선구간30분_칸, 관측일수, 비교한_태그방문수, 확인차내인원합, 칸평균_카드확인_명대	Git
+shuttle_analysis/261208164932/half_hour/결과/피크배차_정류장시간표.csv	피크배차_정류장시간표 표. 반시간 태그 방문과 예측 또는 공식 한 시간 실적을 검산할 때 쓴다.	열 승강장ID, 승강장	Git
+shuttle_analysis/261208164932/half_hour/읽는법.md	카드 태그로 확인한 반시간 비교값, 공식 한 시간 실적, 오차율의 분모와 결측 사유를 설명한다.	제목 V13 시내·마을버스 차내 인원 검증	Git
+shuttle_analysis/261208164932/metrics.csv	배차와 구간 범위, 노선별로 비교 칸 수 및 기준 모형, 이력 평균, 새 예측의 평균절대오차를 보여준다.	열 service, scope, route, cells, base_mae, history_mae, new_mae	Git
+shuttle_analysis/261208164932/model.py	predict가 목표일 전에 게시된 동일 요일 관측과 기존 차량 원장을 결합해 구간별 시간당 평균 차내 인원을 예측한다.	정의 Observation, observations, network_data, case_events, simulated, hour_estimate, predict, write_table / 코드에 명시한 파일 campus_hours.csv.gz, .json.gz	Git
+shuttle_analysis/261208164932/observed_17h.csv	17시대 과거 관측을 구간별로 집계한 표다. 승객 합계와 운행횟수에서 대당 평균을 읽는다.	열 route, name, kind, sequence, origin, dest, start, end, scope	Git
+shuttle_analysis/261208164932/overall_error_rate.csv	단위 오차(MAE)와 관측 합계를 분모로 둔 상대오차(WAPE), 운행횟수 가중값을 분리한 표다.	열 hours_kst_end_exclusive, sample, group, dispatch, model, n, runs, sum_actual_means, sum_absolute_errors	Git
+shuttle_analysis/261208164932/publication/build_viewer.py	V12 대기열 재생 화면에 V13 차내 예측과 검증 화면으로 가는 공개 진입점을 연결한다.	정의 once, write, main / 코드에 명시한 파일 v12-methodology.html, model-guide.html, methodology.html, v12_direct_comparison.csv, v12-comparison.csv	Git
+shuttle_analysis/261208164932/publication/check.cjs	브라우저로 정식 지도와 참조 재생 화면의 동작을 점검하는 스크립트다.	정의 verify	Git
+shuttle_analysis/261208164932/publication/export.py	기준 주간 월~금, 기준/피크 배차의 지도용 차내 예측과 목요일 공학관 집계를 출력한다.	정의 dump, export_pilot, main / 코드에 명시한 파일 release.json, -engineering.csv, rides.csv, queue.csv, -queues.csv	Git
+shuttle_analysis/261208164932/publication/export_validation.py	정류장과 시간별 검증 집계를 지도 검증 화면이 읽는 형식으로 변환한다.	정의 rows, slot, Group, export_validation / 코드에 명시한 파일 날짜별_30분_상세.csv, sources.json, _30분_오차율.csv, summary.json, release.json	Git
+shuttle_analysis/261208164932/publication/live_browser.json	배포된 지도를 브라우저로 조작해 확인한 당시의 기록이다.	키 origin, release, cases	Git
+shuttle_analysis/261208164932/publication/live_http.json	공개 HTTP 응답을 점검한 당시의 결과다. 현재 서버 상태는 새 요청으로 확인한다.	키 origin, release, sha256	Git
+shuttle_analysis/261208164932/publication/verify_http.py	공개 서버의 예측 파일 응답과 V12에서 공유하는 재생 및 길찾기 자료를 확인한다.	정의 check / 코드에 명시한 파일 index.html, city.html, guide.html, v11.html, routing-feed.json	Git
+shuttle_analysis/261208164932/registry.json	노선, 운행 순번, 출발 및 다음 승강장으로 관측과 예측을 연결하는 구간 사전이다.	키 master_date, master_sha256, boundary_sha256, sections	Git
+shuttle_analysis/261208164932/scored.csv.gz	날짜, 배차, 노선, 구간, 시간별 관측 승객 합계와 운행 횟수, 기존 모형과 새 예측을 나란히 둔 검산 원표다.	열 day, service, route, sequence, hour, load, runs, model_only, history	Git
+shuttle_analysis/261208164932/sources.json	수집 파일의 출처, 게시 시점과 해시를 기록한다. 어느 날짜의 예측에서 사용할 수 있었는지 판정하는 근거다.	배열 21개 / 항목 키 dataset, url, archive, seq, published, sha256, cells	Git
+shuttle_analysis/261208164932/v12_direct_comparison.csv	같은 관측 칸에서 정식 V12와 V13의 차내 인원 예측 오차를 직접 비교하는 표다.	열 dispatch, model, common_cells, sum_actual_means, sum_absolute_errors, wape_pct, mae	Git
+shuttle_analysis/261208164932/validate.py	검증 날짜마다 게시 시점을 제한해 예측을 만들고 관측 구간과 일치하는 칸에서 오차를 평가한다.	정의 main / 코드에 명시한 파일 metrics.csv, observed_17h.csv, scored.csv.gz, validation.json, card_passages.csv	Git
+shuttle_analysis/261208164932/validation.json	검증 대상 날짜, 구간, 비교 가능 범위와 배차별 오차를 요약한다. 정확도 수치를 제시할 때 평가 범위를 함께 찾는다.	키 observed_section_hours, reference_days, edges, sections_scored, tags, tag_sections, holdout, split	Git

@@ -1,0 +1,241 @@
+경로	기능과 의미	확인 근거	보관 위치
+shuttle_analysis/261127162719/runs/previous/regular-wed/choice_changes.json	기준 배차 수요일. choice_changes 자료에서 changes_count 항목을 찾아 choice_changes의 내용을 확인한다.	키 changes_count	Git
+shuttle_analysis/261127162719/runs/previous/regular-wed/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127162719/runs/previous/regular-wed/progress-regular-wed.json	기준 배차 수요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127162719/runs/previous/regular-wed/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127162719/runs/previous/regular-wed/summary.json	기준 배차 수요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127162719/score.py	Score the actual vehicle ledgers against independent stop, route and alighting counts.	정의 loc, extract, aggregate / 코드에 명시한 파일 summary.json, 11월5일_두정류장_하차지.csv, 일자별_정류장승하차.csv, 목요일_승차지.csv, 목요일_노선과하차지.csv	Git
+shuttle_analysis/261127162719/scores/V12_peak-fri.json	피크 배차 금요일. V12_peak-fri 자료에서 start_id, daily, capacity, over20 항목을 찾아 V12_peak-fri의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/V12_peak-mon.json	피크 배차 월요일. V12_peak-mon 자료에서 start_id, daily, capacity, over20 항목을 찾아 V12_peak-mon의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/V12_peak-thu.json	피크 배차 목요일. V12_peak-thu 자료에서 start_id, daily, capacity, over20 항목을 찾아 V12_peak-thu의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/V12_peak-tue.json	피크 배차 화요일. V12_peak-tue 자료에서 start_id, daily, capacity, over20 항목을 찾아 V12_peak-tue의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/V12_peak-wed.json	피크 배차 수요일. V12_peak-wed 자료에서 start_id, daily, capacity, over20 항목을 찾아 V12_peak-wed의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/V12_regular-fri.json	기준 배차 금요일. V12_regular-fri 자료에서 start_id, daily, capacity, over20 항목을 찾아 V12_regular-fri의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/V12_regular-mon.json	기준 배차 월요일. V12_regular-mon 자료에서 start_id, daily, capacity, over20 항목을 찾아 V12_regular-mon의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/V12_regular-thu.json	기준 배차 목요일. V12_regular-thu 자료에서 start_id, daily, capacity, over20 항목을 찾아 V12_regular-thu의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/V12_regular-tue.json	기준 배차 화요일. V12_regular-tue 자료에서 start_id, daily, capacity, over20 항목을 찾아 V12_regular-tue의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/V12_regular-wed.json	기준 배차 수요일. V12_regular-wed 자료에서 start_id, daily, capacity, over20 항목을 찾아 V12_regular-wed의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/adjacent_peak-fri.json	피크 배차 금요일. adjacent_peak-fri 자료에서 start_id, daily, capacity, over20 항목을 찾아 adjacent_peak-fri의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/adjacent_peak-mon.json	피크 배차 월요일. adjacent_peak-mon 자료에서 start_id, daily, capacity, over20 항목을 찾아 adjacent_peak-mon의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/adjacent_peak-thu.json	피크 배차 목요일. adjacent_peak-thu 자료에서 start_id, daily, capacity, over20 항목을 찾아 adjacent_peak-thu의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/adjacent_peak-tue.json	피크 배차 화요일. adjacent_peak-tue 자료에서 start_id, daily, capacity, over20 항목을 찾아 adjacent_peak-tue의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/adjacent_peak-wed.json	피크 배차 수요일. adjacent_peak-wed 자료에서 start_id, daily, capacity, over20 항목을 찾아 adjacent_peak-wed의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/adjacent_regular-fri.json	기준 배차 금요일. adjacent_regular-fri 자료에서 start_id, daily, capacity, over20 항목을 찾아 adjacent_regular-fri의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/adjacent_regular-mon.json	기준 배차 월요일. adjacent_regular-mon 자료에서 start_id, daily, capacity, over20 항목을 찾아 adjacent_regular-mon의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/adjacent_regular-thu.json	기준 배차 목요일. adjacent_regular-thu 자료에서 start_id, daily, capacity, over20 항목을 찾아 adjacent_regular-thu의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/adjacent_regular-tue.json	기준 배차 화요일. adjacent_regular-tue 자료에서 start_id, daily, capacity, over20 항목을 찾아 adjacent_regular-tue의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/adjacent_regular-wed.json	기준 배차 수요일. adjacent_regular-wed 자료에서 start_id, daily, capacity, over20 항목을 찾아 adjacent_regular-wed의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/direct_peak-fri.json	피크 배차 금요일. direct_peak-fri 자료에서 start_id, daily, capacity, over20 항목을 찾아 direct_peak-fri의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/direct_peak-mon.json	피크 배차 월요일. direct_peak-mon 자료에서 start_id, daily, capacity, over20 항목을 찾아 direct_peak-mon의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/direct_peak-thu.json	피크 배차 목요일. direct_peak-thu 자료에서 start_id, daily, capacity, over20 항목을 찾아 direct_peak-thu의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/direct_peak-tue.json	피크 배차 화요일. direct_peak-tue 자료에서 start_id, daily, capacity, over20 항목을 찾아 direct_peak-tue의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/direct_peak-wed.json	피크 배차 수요일. direct_peak-wed 자료에서 start_id, daily, capacity, over20 항목을 찾아 direct_peak-wed의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/direct_regular-fri.json	기준 배차 금요일. direct_regular-fri 자료에서 start_id, daily, capacity, over20 항목을 찾아 direct_regular-fri의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/direct_regular-mon.json	기준 배차 월요일. direct_regular-mon 자료에서 start_id, daily, capacity, over20 항목을 찾아 direct_regular-mon의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/direct_regular-thu.json	기준 배차 목요일. direct_regular-thu 자료에서 start_id, daily, capacity, over20 항목을 찾아 direct_regular-thu의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/direct_regular-tue.json	기준 배차 화요일. direct_regular-tue 자료에서 start_id, daily, capacity, over20 항목을 찾아 direct_regular-tue의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/direct_regular-wed.json	기준 배차 수요일. direct_regular-wed 자료에서 start_id, daily, capacity, over20 항목을 찾아 direct_regular-wed의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october02_peak-fri.json	피크 배차 금요일. october02_peak-fri 자료에서 start_id, daily, capacity, over20 항목을 찾아 october02_peak-fri의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october02_peak-mon.json	피크 배차 월요일. october02_peak-mon 자료에서 start_id, daily, capacity, over20 항목을 찾아 october02_peak-mon의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october02_peak-thu.json	피크 배차 목요일. october02_peak-thu 자료에서 start_id, daily, capacity, over20 항목을 찾아 october02_peak-thu의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october02_peak-tue.json	피크 배차 화요일. october02_peak-tue 자료에서 start_id, daily, capacity, over20 항목을 찾아 october02_peak-tue의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october02_peak-wed.json	피크 배차 수요일. october02_peak-wed 자료에서 start_id, daily, capacity, over20 항목을 찾아 october02_peak-wed의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october02_regular-fri.json	기준 배차 금요일. october02_regular-fri 자료에서 start_id, daily, capacity, over20 항목을 찾아 october02_regular-fri의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october02_regular-mon.json	기준 배차 월요일. october02_regular-mon 자료에서 start_id, daily, capacity, over20 항목을 찾아 october02_regular-mon의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october02_regular-thu.json	기준 배차 목요일. october02_regular-thu 자료에서 start_id, daily, capacity, over20 항목을 찾아 october02_regular-thu의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october02_regular-tue.json	기준 배차 화요일. october02_regular-tue 자료에서 start_id, daily, capacity, over20 항목을 찾아 october02_regular-tue의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october02_regular-wed.json	기준 배차 수요일. october02_regular-wed 자료에서 start_id, daily, capacity, over20 항목을 찾아 october02_regular-wed의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october_peak-fri.json	피크 배차 금요일. october_peak-fri 자료에서 start_id, daily, capacity, over20 항목을 찾아 october_peak-fri의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october_peak-mon.json	피크 배차 월요일. october_peak-mon 자료에서 start_id, daily, capacity, over20 항목을 찾아 october_peak-mon의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october_peak-thu.json	피크 배차 목요일. october_peak-thu 자료에서 start_id, daily, capacity, over20 항목을 찾아 october_peak-thu의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october_peak-tue.json	피크 배차 화요일. october_peak-tue 자료에서 start_id, daily, capacity, over20 항목을 찾아 october_peak-tue의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october_peak-wed.json	피크 배차 수요일. october_peak-wed 자료에서 start_id, daily, capacity, over20 항목을 찾아 october_peak-wed의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october_regular-fri.json	기준 배차 금요일. october_regular-fri 자료에서 start_id, daily, capacity, over20 항목을 찾아 october_regular-fri의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october_regular-mon.json	기준 배차 월요일. october_regular-mon 자료에서 start_id, daily, capacity, over20 항목을 찾아 october_regular-mon의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october_regular-thu.json	기준 배차 목요일. october_regular-thu 자료에서 start_id, daily, capacity, over20 항목을 찾아 october_regular-thu의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october_regular-tue.json	기준 배차 화요일. october_regular-tue 자료에서 start_id, daily, capacity, over20 항목을 찾아 october_regular-tue의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/october_regular-wed.json	기준 배차 수요일. october_regular-wed 자료에서 start_id, daily, capacity, over20 항목을 찾아 october_regular-wed의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/previous_peak-fri.json	피크 배차 금요일. previous_peak-fri 자료에서 start_id, daily, capacity, over20 항목을 찾아 previous_peak-fri의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/previous_peak-mon.json	피크 배차 월요일. previous_peak-mon 자료에서 start_id, daily, capacity, over20 항목을 찾아 previous_peak-mon의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/previous_peak-thu.json	피크 배차 목요일. previous_peak-thu 자료에서 start_id, daily, capacity, over20 항목을 찾아 previous_peak-thu의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/previous_peak-tue.json	피크 배차 화요일. previous_peak-tue 자료에서 start_id, daily, capacity, over20 항목을 찾아 previous_peak-tue의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/previous_peak-wed.json	피크 배차 수요일. previous_peak-wed 자료에서 start_id, daily, capacity, over20 항목을 찾아 previous_peak-wed의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/previous_regular-fri.json	기준 배차 금요일. previous_regular-fri 자료에서 start_id, daily, capacity, over20 항목을 찾아 previous_regular-fri의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/previous_regular-mon.json	기준 배차 월요일. previous_regular-mon 자료에서 start_id, daily, capacity, over20 항목을 찾아 previous_regular-mon의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/previous_regular-thu.json	기준 배차 목요일. previous_regular-thu 자료에서 start_id, daily, capacity, over20 항목을 찾아 previous_regular-thu의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/previous_regular-tue.json	기준 배차 화요일. previous_regular-tue 자료에서 start_id, daily, capacity, over20 항목을 찾아 previous_regular-tue의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/scores/previous_regular-wed.json	기준 배차 수요일. previous_regular-wed 자료에서 start_id, daily, capacity, over20 항목을 찾아 previous_regular-wed의 내용을 확인한다.	키 start_id, daily, capacity, over20, unserved, maxwait, upper, pair_day	Git
+shuttle_analysis/261127162719/upper_origin.py	Count actual first vehicle boardings by the building of the original Thursday class.	정의 run / 코드에 명시한 파일 출발동별_첫승차.csv, .json.gz, summary.json	Git
+shuttle_analysis/261127162719/목요일_노선과하차지.csv	목요일_노선과하차지 표. service, model, route, stop 열로 관측 또는 계산 행을 구분해 읽는다.	열 service, model, route, stop, hour, metric, observed, modeled	Git
+shuttle_analysis/261127162719/목요일_승차지.csv	목요일_승차지 표. service, model, stop, stop_id 열로 관측 또는 계산 행을 구분해 읽는다.	열 service, model, stop, stop_id, hour, observed, modeled	Git
+shuttle_analysis/261127162719/설계.md	‘윗공대 승차지 선택 실험’를 설명하는 문서다.	제목 윗공대 승차지 선택 실험	Git
+shuttle_analysis/261127162719/운영검산.csv	운영검산 표. service, day, model, daily 열로 관측 또는 계산 행을 구분해 읽는다.	열 service, day, model, daily, capacity, unserved, over20, maxwait	Git
+shuttle_analysis/261127162719/일별_두정류장.csv	일별_두정류장 표. service, model, date, route 열로 관측 또는 계산 행을 구분해 읽는다.	열 service, model, date, route, stop, observed, modeled	Git
+shuttle_analysis/261127162719/출발동별_첫승차.csv	출발동별_첫승차 표. model, building, upper_trips, target 열로 관측 또는 계산 행을 구분해 읽는다.	열 model, building, upper_trips, target, next_stop, target_pct	Git
+shuttle_analysis/261127162719/현장관측.csv	현장관측 표. 연구조건, 배차, 항목, 관측 열로 관측 또는 계산 행을 구분해 읽는다.	열 연구조건, 배차, 항목, 관측, 실측, 단위, V11예측, V11오차, V12예측	Git
+shuttle_analysis/261127164440/11월5일_카드연결_시간별.csv	정류장과 시각, 지표 종류에 따라 승객 수를 비교하는 표다.	열 first_board_hour, first_board_stop, metric, passengers	Git
+shuttle_analysis/261127164440/README.md	‘저녁 윗공대 낙성대행과 관악02-1 이용’를 설명하는 문서다.	제목 저녁 윗공대 낙성대행과 관악02-1 이용	Git
+shuttle_analysis/261127164440/card_chains.py	Count linked paid journeys from the two engineering stops; export aggregates only.	정의 rows, main / 코드에 명시한 파일 card_checks.json, _CARD.csv, 11월5일_카드연결_시간별.csv	Git
+shuttle_analysis/261127164440/card_checks.json	card_checks 자료에서 anchor_passengers, next_leg_available, first_rail_reached_any_station, broken_or_ambiguous_prefix 항목을 찾아 card_checks의 내용을 확인한다.	키 anchor_passengers, next_leg_available, first_rail_reached_any_station, broken_or_ambiguous_prefix	Git
+shuttle_analysis/261127164440/gateways.py	Same-stop, one-bus OD cross-check for both rail gateway directions.	정의 gateway, count_rides / 코드에 명시한 파일 11월5일_두정류장_하차지.csv, 두역방면_동일승하차.csv, .json.gz	Git
+shuttle_analysis/261127164440/report.py	Generate the research summary from verified scenario scores and linked card counts.	정의 table, percent, main / 코드에 명시한 파일 results.json, 요일_출발시간별.csv, 카드연결_동일기준대조.csv, 두역방면_동일승하차.csv, 운영검산.csv	Git
+shuttle_analysis/261127164440/results.json	results 표. 16개 / 항목 키 service, model, upper, nak 열로 관측 또는 계산 행을 구분해 읽는다.	배열 16개 / 항목 키 service, model, upper, nak, planned_line, planned_direct, any_line, first_line	Git
+shuttle_analysis/261127164440/run.py	Paired interventions on evening station assignment and Gwanak 02-1 access.	정의 initial_mode, prepare / 코드에 명시한 파일 treatment.json, evening_cohorts.csv	Git
+shuttle_analysis/261127164440/runs/alternative/peak-thu/all_stop_waits.json	피크 배차 목요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 80개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/alternative/peak-thu/evening_cohorts.csv	피크 배차 목요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/alternative/peak-thu/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/alternative/peak-thu/progress-peak-thu.json	피크 배차 목요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/alternative/peak-thu/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/alternative/peak-thu/summary.json	피크 배차 목요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/alternative/peak-thu/treatment.json	피크 배차 목요일. 비교 실험에서 바꾼 조건을 확인한다.	식별자별 항목 0개	Git
+shuttle_analysis/261127164440/runs/alternative/regular-thu/all_stop_waits.json	기준 배차 목요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 80개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/alternative/regular-thu/evening_cohorts.csv	기준 배차 목요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/alternative/regular-thu/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/alternative/regular-thu/progress-regular-thu.json	기준 배차 목요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/alternative/regular-thu/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/alternative/regular-thu/summary.json	기준 배차 목요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/alternative/regular-thu/treatment.json	기준 배차 목요일. 비교 실험에서 바꾼 조건을 확인한다.	식별자별 항목 0개	Git
+shuttle_analysis/261127164440/runs/both/peak-fri/all_stop_waits.json	피크 배차 금요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 74개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/both/peak-fri/evening_cohorts.csv	피크 배차 금요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/both/peak-fri/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/both/peak-fri/progress-peak-fri.json	피크 배차 금요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/both/peak-fri/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/both/peak-fri/summary.json	피크 배차 금요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/both/peak-fri/treatment.json	피크 배차 금요일. 비교 실험에서 바꾼 조건을 확인한다.	키 route_eligible, dest_changed, route_changed	Git
+shuttle_analysis/261127164440/runs/both/peak-mon/all_stop_waits.json	피크 배차 월요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 82개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/both/peak-mon/evening_cohorts.csv	피크 배차 월요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/both/peak-mon/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/both/peak-mon/progress-peak-mon.json	피크 배차 월요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/both/peak-mon/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/both/peak-mon/summary.json	피크 배차 월요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/both/peak-mon/treatment.json	피크 배차 월요일. 비교 실험에서 바꾼 조건을 확인한다.	키 dest_changed, route_eligible, route_changed	Git
+shuttle_analysis/261127164440/runs/both/peak-thu/all_stop_waits.json	피크 배차 목요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 80개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/both/peak-thu/evening_cohorts.csv	피크 배차 목요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/both/peak-thu/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/both/peak-thu/progress-peak-thu.json	피크 배차 목요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/both/peak-thu/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/both/peak-thu/summary.json	피크 배차 목요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/both/peak-thu/treatment.json	피크 배차 목요일. 비교 실험에서 바꾼 조건을 확인한다.	키 route_eligible, dest_changed, route_changed	Git
+shuttle_analysis/261127164440/runs/both/peak-tue/all_stop_waits.json	피크 배차 화요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 81개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/both/peak-tue/evening_cohorts.csv	피크 배차 화요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/both/peak-tue/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/both/peak-tue/progress-peak-tue.json	피크 배차 화요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/both/peak-tue/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/both/peak-tue/summary.json	피크 배차 화요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/both/peak-tue/treatment.json	피크 배차 화요일. 비교 실험에서 바꾼 조건을 확인한다.	키 dest_changed, route_eligible, route_changed	Git
+shuttle_analysis/261127164440/runs/both/peak-wed/all_stop_waits.json	피크 배차 수요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 85개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/both/peak-wed/evening_cohorts.csv	피크 배차 수요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/both/peak-wed/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/both/peak-wed/progress-peak-wed.json	피크 배차 수요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/both/peak-wed/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/both/peak-wed/summary.json	피크 배차 수요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/both/peak-wed/treatment.json	피크 배차 수요일. 비교 실험에서 바꾼 조건을 확인한다.	키 dest_changed, route_eligible, route_changed, dest_no_feasible	Git
+shuttle_analysis/261127164440/runs/both/regular-fri/all_stop_waits.json	기준 배차 금요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 74개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/both/regular-fri/evening_cohorts.csv	기준 배차 금요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/both/regular-fri/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/both/regular-fri/progress-regular-fri.json	기준 배차 금요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/both/regular-fri/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/both/regular-fri/summary.json	기준 배차 금요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/both/regular-fri/treatment.json	기준 배차 금요일. 비교 실험에서 바꾼 조건을 확인한다.	키 route_eligible, dest_changed, route_changed	Git
+shuttle_analysis/261127164440/runs/both/regular-mon/all_stop_waits.json	기준 배차 월요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 82개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/both/regular-mon/evening_cohorts.csv	기준 배차 월요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/both/regular-mon/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/both/regular-mon/progress-regular-mon.json	기준 배차 월요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/both/regular-mon/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/both/regular-mon/summary.json	기준 배차 월요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/both/regular-mon/treatment.json	기준 배차 월요일. 비교 실험에서 바꾼 조건을 확인한다.	키 dest_changed, route_eligible, route_changed	Git
+shuttle_analysis/261127164440/runs/both/regular-thu/all_stop_waits.json	기준 배차 목요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 80개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/both/regular-thu/evening_cohorts.csv	기준 배차 목요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/both/regular-thu/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/both/regular-thu/progress-regular-thu.json	기준 배차 목요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/both/regular-thu/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/both/regular-thu/summary.json	기준 배차 목요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/both/regular-thu/treatment.json	기준 배차 목요일. 비교 실험에서 바꾼 조건을 확인한다.	키 route_eligible, dest_changed, route_changed	Git
+shuttle_analysis/261127164440/runs/both/regular-tue/all_stop_waits.json	기준 배차 화요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 81개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/both/regular-tue/evening_cohorts.csv	기준 배차 화요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/both/regular-tue/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/both/regular-tue/progress-regular-tue.json	기준 배차 화요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/both/regular-tue/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/both/regular-tue/summary.json	기준 배차 화요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/both/regular-tue/treatment.json	기준 배차 화요일. 비교 실험에서 바꾼 조건을 확인한다.	키 dest_changed, route_eligible, route_changed	Git
+shuttle_analysis/261127164440/runs/both/regular-wed/all_stop_waits.json	기준 배차 수요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 85개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/both/regular-wed/evening_cohorts.csv	기준 배차 수요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/both/regular-wed/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/both/regular-wed/progress-regular-wed.json	기준 배차 수요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/both/regular-wed/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/both/regular-wed/summary.json	기준 배차 수요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/both/regular-wed/treatment.json	기준 배차 수요일. 비교 실험에서 바꾼 조건을 확인한다.	키 dest_changed, route_eligible, route_changed, dest_no_feasible	Git
+shuttle_analysis/261127164440/runs/control/peak-thu/all_stop_waits.json	피크 배차 목요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 80개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/control/peak-thu/evening_cohorts.csv	피크 배차 목요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/control/peak-thu/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/control/peak-thu/progress-peak-thu.json	피크 배차 목요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/control/peak-thu/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/control/peak-thu/summary.json	피크 배차 목요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/control/peak-thu/treatment.json	피크 배차 목요일. 비교 실험에서 바꾼 조건을 확인한다.	식별자별 항목 0개	Git
+shuttle_analysis/261127164440/runs/law_transfer/peak-thu/all_stop_waits.json	피크 배차 목요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 80개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/law_transfer/peak-thu/evening_cohorts.csv	피크 배차 목요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/law_transfer/peak-thu/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 16줄	Git
+shuttle_analysis/261127164440/runs/law_transfer/peak-thu/progress-peak-thu.json	피크 배차 목요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/law_transfer/peak-thu/retry.log	retry / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/law_transfer/peak-thu/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/law_transfer/peak-thu/summary.json	피크 배차 목요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/law_transfer/peak-thu/treatment.json	피크 배차 목요일. 비교 실험에서 바꾼 조건을 확인한다.	키 alternative_feasible, alternative_changed	Git
+shuttle_analysis/261127164440/runs/law_transfer/regular-thu/all_stop_waits.json	기준 배차 목요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 80개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/law_transfer/regular-thu/evening_cohorts.csv	기준 배차 목요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/law_transfer/regular-thu/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 16줄	Git
+shuttle_analysis/261127164440/runs/law_transfer/regular-thu/progress-regular-thu.json	기준 배차 목요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/law_transfer/regular-thu/retry.log	retry / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/law_transfer/regular-thu/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/law_transfer/regular-thu/summary.json	기준 배차 목요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/law_transfer/regular-thu/treatment.json	기준 배차 목요일. 비교 실험에서 바꾼 조건을 확인한다.	키 alternative_feasible, alternative_changed	Git
+shuttle_analysis/261127164440/runs/route/peak-fri/all_stop_waits.json	피크 배차 금요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 74개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/route/peak-fri/evening_cohorts.csv	피크 배차 금요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/route/peak-fri/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/route/peak-fri/progress-peak-fri.json	피크 배차 금요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/route/peak-fri/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/route/peak-fri/summary.json	피크 배차 금요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/route/peak-fri/treatment.json	피크 배차 금요일. 비교 실험에서 바꾼 조건을 확인한다.	키 route_eligible, route_changed	Git
+shuttle_analysis/261127164440/runs/route/peak-mon/all_stop_waits.json	피크 배차 월요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 82개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/route/peak-mon/evening_cohorts.csv	피크 배차 월요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/route/peak-mon/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/route/peak-mon/progress-peak-mon.json	피크 배차 월요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/route/peak-mon/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/route/peak-mon/summary.json	피크 배차 월요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/route/peak-mon/treatment.json	피크 배차 월요일. 비교 실험에서 바꾼 조건을 확인한다.	키 route_eligible, route_changed	Git
+shuttle_analysis/261127164440/runs/route/peak-thu/all_stop_waits.json	피크 배차 목요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 80개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/route/peak-thu/evening_cohorts.csv	피크 배차 목요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/route/peak-thu/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/route/peak-thu/progress-peak-thu.json	피크 배차 목요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/route/peak-thu/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/route/peak-thu/summary.json	피크 배차 목요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/route/peak-thu/treatment.json	피크 배차 목요일. 비교 실험에서 바꾼 조건을 확인한다.	키 route_eligible, route_changed	Git
+shuttle_analysis/261127164440/runs/route/peak-tue/all_stop_waits.json	피크 배차 화요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 81개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/route/peak-tue/evening_cohorts.csv	피크 배차 화요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/route/peak-tue/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/route/peak-tue/progress-peak-tue.json	피크 배차 화요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/route/peak-tue/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/route/peak-tue/summary.json	피크 배차 화요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/route/peak-tue/treatment.json	피크 배차 화요일. 비교 실험에서 바꾼 조건을 확인한다.	키 route_eligible, route_changed	Git
+shuttle_analysis/261127164440/runs/route/peak-wed/all_stop_waits.json	피크 배차 수요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 85개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/route/peak-wed/evening_cohorts.csv	피크 배차 수요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/route/peak-wed/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/route/peak-wed/progress-peak-wed.json	피크 배차 수요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/route/peak-wed/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/route/peak-wed/summary.json	피크 배차 수요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/route/peak-wed/treatment.json	피크 배차 수요일. 비교 실험에서 바꾼 조건을 확인한다.	키 route_eligible, route_changed	Git
+shuttle_analysis/261127164440/runs/route/regular-fri/all_stop_waits.json	기준 배차 금요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 74개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/route/regular-fri/evening_cohorts.csv	기준 배차 금요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/route/regular-fri/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/route/regular-fri/progress-regular-fri.json	기준 배차 금요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/route/regular-fri/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/route/regular-fri/summary.json	기준 배차 금요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/route/regular-fri/treatment.json	기준 배차 금요일. 비교 실험에서 바꾼 조건을 확인한다.	키 route_eligible, route_changed	Git
+shuttle_analysis/261127164440/runs/route/regular-mon/all_stop_waits.json	기준 배차 월요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 82개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/route/regular-mon/evening_cohorts.csv	기준 배차 월요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git
+shuttle_analysis/261127164440/runs/route/regular-mon/process.log	process / 실행 경과와 오류를 추적하기 위한 기록.	로그 1줄	Git
+shuttle_analysis/261127164440/runs/route/regular-mon/progress-regular-mon.json	기준 배차 월요일. 실행 도중 남긴 진행 상태다. 최종 측정값은 같은 실행의 결과표에서 찾는다.	키 scenario, weekday, clock_seconds, queue_weight, queued_states	Git
+shuttle_analysis/261127164440/runs/route/regular-mon/run.log	run / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/261127164440/runs/route/regular-mon/summary.json	기준 배차 월요일. 같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 day, service, condition, daily, design, upper_actual, upper_actual_v12, checks	Git
+shuttle_analysis/261127164440/runs/route/regular-mon/treatment.json	기준 배차 월요일. 비교 실험에서 바꾼 조건을 확인한다.	키 route_eligible, route_changed	Git
+shuttle_analysis/261127164440/runs/route/regular-thu/all_stop_waits.json	기준 배차 목요일. 해당 실행의 정류장별 모의 대기를 조회하는 결과다.	식별자별 항목 80개 / 하위 키 waiting_episode_weight, mean_continuous_wait_min, p90_continuous_wait_min, max_continuous_wait_min, over_20_minute_weight, over_20_minute_partition_rows	Git
+shuttle_analysis/261127164440/runs/route/regular-thu/evening_cohorts.csv	기준 배차 목요일. 저녁 승객 집단의 목적지와 경로 선택이 조건 변경 전후에 어떻게 달라졌는지 기록한다.	열 uid, building, start, weight, dest_before, dest_after, direct_before, direct_after, uses_before	Git

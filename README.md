@@ -12,6 +12,14 @@
 
 수업에서 배운 산업공학이 이 프로젝트에 어떻게 쓰였는지 궁금하다면, 셔틀 줄을 재현한 방법부터 경로를 추천하고 실측과 비교한 과정까지 살펴보세요. 각 기법에 해당하는 강의 쪽수와 코드·실험 결과를 함께 정리했습니다. [하교길 실험실에 사용한 산업공학 기법](docs/industrial-engineering-methods.md)
 
+## 시뮬레이션 파일을 처음 읽는 분께
+
+**[시뮬레이션 파일 안내서](docs/simulation-files/README.md)**에는 수업과 승차 자료가 어떤 코드를 거쳐 예측과 지도가 되는지 정리했습니다. **[전체 파일 색인](docs/simulation-files/catalog.md)**에서는 파일마다 정확한 경로, 기능, 확인 근거와 보관 위치를 찾을 수 있습니다. 같은 이름의 파일이 여러 실험에 있을 때는 폴더와 배차 조건까지 함께 확인하세요.
+
+예를 들어 **“목요일 피크에 버스 안에 몇 명이 있었을까?”**라면 [V13 목요일 피크 파일](shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/peak-thu.json)의 구간별 차내 인원 예측을 봅니다. **“그때 정류장에 몇 명이 줄을 섰을까?”**라면 [V12에서 가져온 대기열 재생 자료](shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261125170855/viewer-data)를 봅니다. 두 질문은 사람 수를 세는 장소와 시점이 다릅니다.
+
+생성형 AI에 설명을 맡길 때는 **[AI용 설명서와 전체 파일 색인 ZIP 받기](https://raw.githubusercontent.com/sprakids/snu-route-lab/main/docs/simulation-files/simulation-reading-kit.zip)**를 이용하세요. [복사용 질문](docs/simulation-files/README.md#생성형-ai에-전달할-때)도 넣었습니다. 특정 예측값을 묻는다면 색인이 가리키는 실제 코드나 표까지 첨부하세요. 윗공대 셔틀의 봄 시간표와 팀 시간표를 비교한다면 [12월 9일 네 가지 배차 실험의 결과와 파일 설명](docs/simulation-files/policy-experiment.md)에서 출발하면 됩니다.
+
 ## 먼저 한 번 써 보기
 
 | 궁금한 점 | 이렇게 해 보세요 |

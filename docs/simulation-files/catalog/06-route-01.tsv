@@ -1,0 +1,241 @@
+경로	기능과 의미	확인 근거	보관 위치
+shuttle_analysis/app/.env.example	실제 환경 설정을 작성할 때 참고하는 변수 이름 예시다.	설정 예시 / Git 원본	Git
+shuttle_analysis/app/.gitignore	로컬에서 만들어져도 Git에 추가하지 않을 경로를 지정한다.	파일 형식 / Git 원본	Git
+shuttle_analysis/app/.python-version	이 폴더의 실행 환경에 사용할 파이썬 버전을 지정한다.	파일 형식 / Git 원본	Git
+shuttle_analysis/app/.vercelignore	Vercel에 배포할 때 제외할 파일을 지정한다.	파일 형식 / Git 원본	Git
+shuttle_analysis/app/README.md	‘하교길 · SNU Route Lab v0.12.1’를 설명하는 문서다.	제목 하교길 · SNU Route Lab v0.12.1	Git
+shuttle_analysis/app/Start.ps1	Start / Windows에서 해당 작업을 실행하는 스크립트.	텍스트 22줄	Git
+shuttle_analysis/app/Stop.ps1	Stop / Windows에서 해당 작업을 실행하는 스크립트.	텍스트 10줄	Git
+shuttle_analysis/app/adaptive.py	Remaining-time decisions and FIFO capacity scenarios; never subtract cohort means.	정의 boarding_key, validate_context, decision, queue_input, fifo_departure, queue_arrivals	Git
+shuttle_analysis/app/api/index.py	Vercel Python function entrypoint, sharing the tested local backend.	정의 handler	Git
+shuttle_analysis/app/automatic_queue.py	Automatic class/walk-informed fluid queues. All outputs are estimates, not counts.	정의 grade_signals, pressure, multiplier, dispatches, simulate, queue_at, AutomaticQueue	Git
+shuttle_analysis/app/backend_setup.py	Developer CLI: provision backend credentials from environment into DPAPI, no key output.	정의 main	Git
+shuttle_analysis/app/build_static.py	Copy only public assets into Vercel's static output; never runtime data or credentials.	정의 build	Git
+shuttle_analysis/app/calculation_context.py	Request-local memoization. Never shares live forecasts between searches.	정의 calculation_request, calculation_context, calculation_now, refresh_calculation_clock, memoized	Git
+shuttle_analysis/app/campus_places.py	Pinned public campus coordinates, kept separate from inferred outdoor access.	정의 CampusPlaces	Git
+shuttle_analysis/app/city_operations.py	Data-only, weekday-transfer city service clocks. Never identifies real buses.	정의 finite, validate_operations, CityOperations	Git
+shuttle_analysis/app/city_wait.py	City boarding estimates: audited FIFO curves + separate observed full risk. An ordinal crowd grade never becomes an observed number of seats or people. Full-flag frequencies are a provisiona	정의 profile, full_risk, history_snapshot, project	Git
+shuttle_analysis/app/cloud_store.py	Small private JSON documents with consistent reads and ETag-conditional writes. Used for this prototype's shared quotas, snapshots and observation records. Authentication stays in Vercel's r	정의 Conflict, CloudStore	Git
+shuttle_analysis/app/collector_client.py	Server-only client for the shared collector. Never fetch positions per visitor.	정의 CollectorState	Git
+shuttle_analysis/app/continuity.py	Continuous, explicitly provisional service/crowd estimates between observations. Empirical ordinal labels and simulation demand are distinct inputs. Neither hourly passenger sums nor assumed	정의 clip, Continuity, shuttle_crowd	Git
+shuttle_analysis/app/crowd_model.py	Ordinal crowd-label profiles. Hourly passenger sums are never target labels.	정의 feature_key, profile_counts, context, distribution, mixed, CrowdModel	Git
+shuttle_analysis/app/data/adaptive_reference.json	adaptive_reference 자료에서 schema, policy, display_only, eta_adjustment_seconds 항목을 찾아 adaptive_reference의 내용을 확인한다.	키 schema, policy, display_only, eta_adjustment_seconds, observed_validation, source_sha256, definitions, summaries	Git
+shuttle_analysis/app/data/auto_queue_inputs.json	강의 종료 자료와 그 시점의 시뮬레이션 결과를 연결하는 버전 기록이다.	키 all_shuttle_extension, city_wait, course_end_events, latest_simulation, limitations, model, observed_queue, provenance	Git
+shuttle_analysis/app/data/building_access.json	building_access 자료에서 version, buildings, source 항목을 찾아 building_access의 내용을 확인한다.	키 version, buildings, source	Git
+shuttle_analysis/app/data/building_footprints_osm.json	building_footprints_osm 자료에서 version, generator, copyright, attribution 항목을 찾아 building_footprints_osm의 내용을 확인한다.	선두 키 version, generator, copyright, attribution, license, bounds, minlat, minlon	Git
+shuttle_analysis/app/data/buildings_osm.json	OpenStreetMap 원천 응답에서 도로, 시설 또는 보행망의 위치와 연결 관계를 조회한다.	키 version, generator, osm3s, elements	Git
+shuttle_analysis/app/data/campus_map_osm.json	campus_map_osm 자료에서 version, generator, copyright, attribution 항목을 찾아 campus_map_osm의 내용을 확인한다.	선두 키 version, generator, copyright, attribution, license, bounds, minlat, minlon	Git
+shuttle_analysis/app/data/campus_places.json	campus_places 자료에서 version, source, scope, graph_sha256 항목을 찾아 campus_places의 내용을 확인한다.	키 version, source, scope, graph_sha256, access_counts, approximation_policy, alias_sources, buildings	Git
+shuttle_analysis/app/data/demand_features.json	수요에 관한 레코드를 담는다. 세부 내용은 구조와 경로에서 확인한다.	식별자별 항목 7개	Git
+shuttle_analysis/app/data/demand_features_source.json	demand_features_source 자료에서 revision, scenario, source_sha256, unit 항목을 찾아 출처, 수요의 내용을 확인한다.	키 revision, scenario, source_sha256, unit, observed_passengers, population_walking_replayed_at_4p8	Git
+shuttle_analysis/app/data/east_map_osm.json	east_map_osm 자료에서 version, generator, copyright, attribution 항목을 찾아 east_map_osm의 내용을 확인한다.	선두 키 version, generator, copyright, attribution, license, bounds, minlat, minlon	Git
+shuttle_analysis/app/data/east_map_osm.json.source.json	east_map_osm 자료에서 bbox, sha256, received_utc, source 항목을 찾아 출처의 내용을 확인한다.	키 bbox, sha256, received_utc, source, license	Git
+shuttle_analysis/app/data/empirical_profiles.json	empirical_profiles 자료에서 schema, model_id, source_sha256, dates 항목을 찾아 시간 또는 집단별 분포의 내용을 확인한다.	키 schema, model_id, source_sha256, dates, grades, headways, transitions, calibrated	Git
+shuttle_analysis/app/data/network.json	network 자료에서 routes, captured_at 항목을 찾아 교통망의 내용을 확인한다.	키 routes, captured_at	Git
+shuttle_analysis/app/data/network_v12.json.gz	network_v12 자료에서 release, routes, stops, offsets 항목을 찾아 교통망의 내용을 확인한다.	선두 키 release, routes, stops, offsets, anchor, speed_mps	Git
+shuttle_analysis/app/data/north2_map_osm.json	north2_map_osm 자료에서 version, generator, copyright, attribution 항목을 찾아 north2_map_osm의 내용을 확인한다.	선두 키 version, generator, copyright, attribution, license, bounds, minlat, minlon	Git
+shuttle_analysis/app/data/north2_map_osm.json.source.json	north2_map_osm 자료에서 url, retrieved_at, sha256, source 항목을 찾아 출처의 내용을 확인한다.	키 url, retrieved_at, sha256, source, license	Git
+shuttle_analysis/app/data/north_map_osm.json	north_map_osm 자료에서 elements, type, id, lat 항목을 찾아 north_map_osm의 내용을 확인한다.	선두 키 elements, type, id, lat, lon, timestamp, version, changeset	Git
+shuttle_analysis/app/data/north_map_osm.json.source.json	north_map_osm 자료에서 url, retrieved_at, sha256, source 항목을 찾아 출처의 내용을 확인한다.	키 url, retrieved_at, sha256, source, license	Git
+shuttle_analysis/app/data/official_route_path_status.json	official_route_path_status 자료에서 service, available, attempted_at 항목을 찾아 노선의 내용을 확인한다.	키 service, available, attempted_at	Git
+shuttle_analysis/app/data/official_route_paths.json	official_route_paths 자료에서 source, segments 항목을 찾아 노선의 내용을 확인한다.	식별자별 항목 8개 / 하위 키 source, segments	Git
+shuttle_analysis/app/data/queue_release.json	queue_release 자료에서 algorithm_id, bytes, compatibility_sha256, content_sha256 항목을 찾아 줄과 대기의 내용을 확인한다.	키 algorithm_id, bytes, compatibility_sha256, content_sha256, generation_sha256, model_id, payload_path, published_at	Git
+shuttle_analysis/app/data/raw/campus_buildings_official.json	campus_buildings_official 자료에서 total, records, page_info, page 항목을 찾아 campus_buildings_official의 내용을 확인한다.	키 total, records, page_info, page, message, rows, building	Git
+shuttle_analysis/app/data/raw/official_route_path_100100250.json	official_route_path_100100250 자료에서 comMsgHeader, msgHeader, msgBody 항목을 찾아 노선의 내용을 확인한다.	키 comMsgHeader, msgHeader, msgBody	Git
+shuttle_analysis/app/data/raw/official_route_path_100100251.json	official_route_path_100100251 자료에서 comMsgHeader, msgHeader, msgBody 항목을 찾아 노선의 내용을 확인한다.	키 comMsgHeader, msgHeader, msgBody	Git
+shuttle_analysis/app/data/raw/official_route_path_100100253.json	official_route_path_100100253 자료에서 comMsgHeader, msgHeader, msgBody 항목을 찾아 노선의 내용을 확인한다.	키 comMsgHeader, msgHeader, msgBody	Git
+shuttle_analysis/app/data/raw/official_route_path_120900011.json	official_route_path_120900011 자료에서 comMsgHeader, msgHeader, msgBody 항목을 찾아 노선의 내용을 확인한다.	키 comMsgHeader, msgHeader, msgBody	Git
+shuttle_analysis/app/data/raw/official_route_path_120900012.json	official_route_path_120900012 자료에서 comMsgHeader, msgHeader, msgBody 항목을 찾아 노선의 내용을 확인한다.	키 comMsgHeader, msgHeader, msgBody	Git
+shuttle_analysis/app/data/raw/route_100100250.json	route_100100250 자료에서 error, resultList 항목을 찾아 노선의 내용을 확인한다.	키 error, resultList	Git
+shuttle_analysis/app/data/raw/route_100100251.json	route_100100251 자료에서 error, resultList 항목을 찾아 노선의 내용을 확인한다.	키 error, resultList	Git
+shuttle_analysis/app/data/raw/route_100100253.json	route_100100253 자료에서 error, resultList 항목을 찾아 노선의 내용을 확인한다.	키 error, resultList	Git
+shuttle_analysis/app/data/raw/route_120900011.json	route_120900011 자료에서 error, resultList 항목을 찾아 노선의 내용을 확인한다.	키 error, resultList	Git
+shuttle_analysis/app/data/raw/route_120900012.json	route_120900012 자료에서 error, resultList 항목을 찾아 노선의 내용을 확인한다.	키 error, resultList	Git
+shuttle_analysis/app/data/raw/shuttle_network_before_road_v1.json	셔틀 노선과 정류장 연결 관계를 이동 계산에 제공한다.	키 verified_at, source_route_selector, source_stops, routes, mapping_notes	Git
+shuttle_analysis/app/data/road_geometry.json	road_geometry 자료에서 version, routes, missing_segments, generated_at 항목을 찾아 경로 도형의 내용을 확인한다.	키 version, routes, missing_segments, generated_at	Git
+shuttle_analysis/app/data/roads_osm.json	roads_osm 자료에서 elements, type, id, lat 항목을 찾아 roads_osm의 내용을 확인한다.	선두 키 elements, type, id, lat, lon, timestamp, version, changeset	Git
+shuttle_analysis/app/data/shuttle_live/live_41841_probe.json	live_41841_probe 자료에서 d 항목을 찾아 live_41841_probe의 내용을 확인한다.	키 d	Git
+shuttle_analysis/app/data/shuttle_live/live_41914_probe.json	live_41914_probe 자료에서 d 항목을 찾아 live_41914_probe의 내용을 확인한다.	키 d	Git
+shuttle_analysis/app/data/shuttle_live/live_41946_probe.json	live_41946_probe 자료에서 d 항목을 찾아 live_41946_probe의 내용을 확인한다.	키 d	Git
+shuttle_analysis/app/data/shuttle_live/page_41841.html	‘서울대입구역 ↔ 행정관’에 관한 웹 페이지다.	제목 서울대입구역 ↔ 행정관	Git
+shuttle_analysis/app/data/shuttle_live/page_41841_current.html	‘서울대입구역 ↔ 행정관’에 관한 웹 페이지다.	제목 서울대입구역 ↔ 행정관	Git
+shuttle_analysis/app/data/shuttle_live/page_41842_current.html	‘서울대입구역 → 제2공학관’에 관한 웹 페이지다.	제목 서울대입구역 → 제2공학관	Git
+shuttle_analysis/app/data/shuttle_live/page_41843_current.html	‘행정관 ↔ 대학동’에 관한 웹 페이지다.	제목 행정관 ↔ 대학동	Git
+shuttle_analysis/app/data/shuttle_live/page_41868_current.html	‘사당역 → 행정관’에 관한 웹 페이지다.	제목 사당역 → 행정관	Git
+shuttle_analysis/app/data/shuttle_live/page_41869_current.html	‘낙성대 → 제1공학관(301동)’에 관한 웹 페이지다.	제목 낙성대 → 제1공학관(301동)	Git
+shuttle_analysis/app/data/shuttle_live/page_41914_current.html	‘순환셔틀(역순환)’에 관한 웹 페이지다.	제목 순환셔틀(역순환)	Git
+shuttle_analysis/app/data/shuttle_live/page_41915_current.html	‘야간도서관(행정관 → 서울대입구역)’에 관한 웹 페이지다.	제목 야간도서관(행정관 → 서울대입구역)	Git
+shuttle_analysis/app/data/shuttle_live/page_41916_current.html	‘심야셔틀(에너지자원신기술연구소 → 서울대입구역)’에 관한 웹 페이지다.	제목 심야셔틀(에너지자원신기술연구소 → 서울대입구역)	Git
+shuttle_analysis/app/data/shuttle_live/page_41942_current.html	‘야간도서관(행정관 → 대학동)’에 관한 웹 페이지다.	제목 야간도서관(행정관 → 대학동)	Git
+shuttle_analysis/app/data/shuttle_live/page_41946_current.html	‘순환셔틀’에 관한 웹 페이지다.	제목 순환셔틀	Git
+shuttle_analysis/app/data/shuttle_live/route_discovery.json	route_discovery 표. 10개 / 항목 키 id, title, payload, url 열로 관측 또는 계산 행을 구분해 읽는다.	배열 10개 / 항목 키 id, title, payload, url	Git
+shuttle_analysis/app/data/shuttle_live/route_selector.html	‘route’에 관한 웹 페이지다.	제목 route	Git
+shuttle_analysis/app/data/shuttle_live/snu_map_bus.html	‘:: SNU Campus ::’에 관한 웹 페이지다.	제목 :: SNU Campus ::	Git
+shuttle_analysis/app/data/shuttle_live/snu_route_10.json	snu_route_10 자료에서 route_data_list, suttle_route_path_list, route, page_info 항목을 찾아 노선의 내용을 확인한다.	키 route_data_list, suttle_route_path_list, route, page_info, message	Git
+shuttle_analysis/app/data/shuttle_live/snu_route_112.json	snu_route_112 자료에서 route_data_list, suttle_route_path_list, route, page_info 항목을 찾아 노선의 내용을 확인한다.	키 route_data_list, suttle_route_path_list, route, page_info, message	Git
+shuttle_analysis/app/data/shuttle_live/snu_route_120.json	snu_route_120 자료에서 route_data_list, suttle_route_path_list, route, page_info 항목을 찾아 노선의 내용을 확인한다.	키 route_data_list, suttle_route_path_list, route, page_info, message	Git
+shuttle_analysis/app/data/shuttle_live/snu_route_130.json	snu_route_130 자료에서 route_data_list, suttle_route_path_list, route, page_info 항목을 찾아 노선의 내용을 확인한다.	키 route_data_list, suttle_route_path_list, route, page_info, message	Git
+shuttle_analysis/app/data/shuttle_live/snu_route_140.json	snu_route_140 자료에서 route_data_list, suttle_route_path_list, route, page_info 항목을 찾아 노선의 내용을 확인한다.	키 route_data_list, suttle_route_path_list, route, page_info, message	Git
+shuttle_analysis/app/data/shuttle_live/snu_route_40.json	snu_route_40 자료에서 route_data_list, suttle_route_path_list, route, page_info 항목을 찾아 노선의 내용을 확인한다.	키 route_data_list, suttle_route_path_list, route, page_info, message	Git
+shuttle_analysis/app/data/shuttle_live/snu_route_61.json	snu_route_61 자료에서 route_data_list, suttle_route_path_list, route, page_info 항목을 찾아 노선의 내용을 확인한다.	키 route_data_list, suttle_route_path_list, route, page_info, message	Git
+shuttle_analysis/app/data/shuttle_live/snu_route_70.json	snu_route_70 자료에서 route_data_list, suttle_route_path_list, route, page_info 항목을 찾아 노선의 내용을 확인한다.	키 route_data_list, suttle_route_path_list, route, page_info, message	Git
+shuttle_analysis/app/data/shuttle_live/snu_route_81.json	snu_route_81 자료에서 route_data_list, suttle_route_path_list, route, page_info 항목을 찾아 노선의 내용을 확인한다.	키 route_data_list, suttle_route_path_list, route, page_info, message	Git
+shuttle_analysis/app/data/shuttle_live/snu_route_92.json	snu_route_92 자료에서 route_data_list, suttle_route_path_list, route, page_info 항목을 찾아 노선의 내용을 확인한다.	키 route_data_list, suttle_route_path_list, route, page_info, message	Git
+shuttle_analysis/app/data/shuttle_live/snu_shuttle_search.json	snu_shuttle_search 자료에서 suttle_route, bus_station, page_info, suttle_route_list 항목을 찾아 셔틀 운행의 내용을 확인한다.	키 suttle_route, bus_station, page_info, suttle_route_list, message, bus_station_list	Git
+shuttle_analysis/app/data/shuttle_model_extension.json	shuttle_model_extension 자료에서 schema, model_id, observed_operations, routes 항목을 찾아 셔틀 운행의 내용을 확인한다.	키 schema, model_id, observed_operations, routes, frozen_input_sha256, kernel_sha256, road_version, official_source	Git
+shuttle_analysis/app/data/shuttle_network.json	셔틀 노선과 정류장 연결 관계를 이동 계산에 제공한다.	키 verified_at, source_route_selector, source_stops, routes, mapping_notes, town_timetable_source, town_verified_at, coverage	Git
+shuttle_analysis/app/data/shuttle_source.json	shuttle_source 자료에서 title, operation_dates, weekends_excluded, holiday_calendar_verified 항목을 찾아 셔틀 운행, 출처의 내용을 확인한다.	키 title, operation_dates, weekends_excluded, holiday_calendar_verified, source_sha256, modeled_route, boarding_coordinates, busin_schematic_used_as_gps	Git
+shuttle_analysis/app/data/shuttle_waiting_scenario.json	shuttle_waiting_scenario 자료에서 schema, model_id, observed, large_capacity_assumption 항목을 찾아 대기시간, 셔틀 운행, 시나리오의 내용을 확인한다.	키 schema, model_id, observed, large_capacity_assumption, reverse_capacity_assumption, boarding_prep_seconds, phase_scenarios, source	Git
+shuttle_analysis/app/data/simulation_provenance.json	simulation_provenance 자료에서 source_bridge, scenario_revision, kernel_sha256, input_sha256 항목을 찾아 simulation_provenance의 내용을 확인한다.	키 source_bridge, scenario_revision, kernel_sha256, input_sha256, prepared_sha256, sources, verification, observed_operations	Git
+shuttle_analysis/app/data/simulation_time_inputs.json	simulation_time_inputs 자료에서 schema_version, scenario_revision, units, observed_operations 항목을 찾아 simulation_time_inputs의 내용을 확인한다.	키 schema_version, scenario_revision, units, observed_operations, destination_dwell_convention, campus_polygon, campus_stop_names, routes	Git
+shuttle_analysis/app/data/terminal_wait_v12.json	terminal_wait_v12 자료에서 schema, release, family, timezone 항목을 찾아 대기시간의 내용을 확인한다.	키 schema, release, family, timezone, columns, cases, routes, schedules	Git
+shuttle_analysis/app/data/travel_history.json	travel_history 자료에서 schema, unit, kind, weekday_hour_model_validated 항목을 찾아 이동시간의 내용을 확인한다.	키 schema, unit, kind, weekday_hour_model_validated, source, sources, speed_profiles	Git
+shuttle_analysis/app/data/walking_osm.json	보행 경로 구성에 사용하는 OpenStreetMap 도로망 원천이다.	키 version, generator, osm3s, elements	Git
+shuttle_analysis/app/data/walking_source.json	walking_source 자료에서 retrieved_at, source, license, source_url 항목을 찾아 도보 경로, 출처의 내용을 확인한다.	키 retrieved_at, source, license, source_url, bbox, query, osm_timestamp, elements	Git
+shuttle_analysis/app/data/weekday_history.json	weekday_history 자료에서 schema, model_id, model, label 항목을 찾아 weekday_history의 내용을 확인한다.	키 schema, model_id, model, label, timezone, hours_inclusive, weekdays, history_dates	Git
+shuttle_analysis/app/data/weekday_history_extension.json	weekday_history_extension 자료에서 schema, model_id, base_model_id, history_dates 항목을 찾아 weekday_history_extension의 내용을 확인한다.	키 schema, model_id, base_model_id, history_dates, shrinkage_k, segments, profiles, route_names	Git
+shuttle_analysis/app/data/west_map_osm.json	west_map_osm 자료에서 version, generator, copyright, attribution 항목을 찾아 west_map_osm의 내용을 확인한다.	키 version, generator, copyright, attribution, license, bounds, elements	Git
+shuttle_analysis/app/data/west_map_osm.json.source.json	west_map_osm 자료에서 url, retrieved_at, sha256, source 항목을 찾아 출처의 내용을 확인한다.	키 url, retrieved_at, sha256, source, license	Git
+shuttle_analysis/app/design-qa.md	‘PC·태블릿 지도 화면 검증 · v0.20.0’를 설명하는 문서다.	제목 PC·태블릿 지도 화면 검증 · v0.20.0	Git
+shuttle_analysis/app/gate_service.py	A common-line service at 21128. Observed first bus, or explicit uniform residuals.	정의 uniform_first, add_common_gate	Git
+shuttle_analysis/app/historical_forecast.py	Bundled weekday load-sum forecast, independent of live APIs and persistence.	정의 HistoricalForecast	Git
+shuttle_analysis/app/network_queue.py	Public V12 predictions. The previous release is opened only for the comparison archive.	정의 NetworkQueue	Git
+shuttle_analysis/app/network_replay.py	Boarding opportunities and travel clocks derived from the ten published V12 replays.	정의 clock, released_network, NetworkReplay	Git
+shuttle_analysis/app/origin-search-qa.md	‘교내 건물 출발지 검색 · v0.14.0’를 설명하는 문서다.	제목 교내 건물 출발지 검색 · v0.14.0	Git
+shuttle_analysis/app/package-lock.json	설치할 자바스크립트 패키지 버전을 잠가 다른 컴퓨터에서 재현하도록 한다.	키 name, version, lockfileVersion, requires, packages	Git
+shuttle_analysis/app/package.json	자바스크립트 프로젝트의 실행 명령과 패키지 정보를 정의한다.	키 name, version, private, description, dependencies, devDependencies	Git
+shuttle_analysis/app/prediction.py	Keep observed grades, estimates and ranking uncertainty in separate fields.	정의 crowd_evidence	Git
+shuttle_analysis/app/prepare_adaptive_policy.py	Build explanatory scenario evidence. None of these means are ETA inputs.	정의 build / 코드에 명시한 파일 요일_시간대별_전후비교.csv, reviewed_results.json, verification.json, independent_check.json	Git
+shuttle_analysis/app/prepare_all_shuttles.py	Bridge all 10 published student shuttles to directed roads and v5 clocks. The 2026-2 PDF takes precedence over older BUSIN/map route descriptions. Frozen simulation files are never edited. N	정의 read, sha, build / 코드에 명시한 파일 east_map_osm.json, shuttle_network.json, road_geometry.json, simulation_time_inputs.json, shuttle_model_extension.json	Git
+shuttle_analysis/app/prepare_auto_queue.py	Compile preserved class-end + pedestrian stop-inflow data, without new API calls.	정의 build_legacy, build / 코드에 명시한 파일 conditional_mean_bins.csv, runner_validation.json, execution_provenance.json	Git
+shuttle_analysis/app/prepare_campus_places.py	Prepare a pinned official building catalog; never called for user searches. Usage: python prepare_campus_places.py --source <UTF-8 official response> --receipt <download receipt> Missing ent	정의 prepare / 코드에 명시한 파일 walking_osm.json, building_access.json	Git
+shuttle_analysis/app/prepare_city_queue.py	Probe the audited city FIFO state without rerunning or duplicating demand. Only aggregate five-minute conditional probe curves are exported. Each probe is a virtual unit behind existing comp	정의 first_boardable, CityQueueBuilder	Git
+shuttle_analysis/app/prepare_data.py	One bounded download of public walking ways and eight Seoul route definitions.	정의 fetch_route, main / 코드에 명시한 파일 walking_osm.json, network.json, walking_source.json	Git
+shuttle_analysis/app/prepare_empirical_profiles.py	Aggregate existing saved passages, no network calls and no public vehicle IDs.	정의 build	Git
+shuttle_analysis/app/prepare_geometry.py	Bounded public map extraction. Originals are preserved; output has provenance.	정의 map_extract, download_osm, DriveGraph, stop_offsets, fetch_official, build / 코드에 명시한 파일 campus_map_osm.json, north_map_osm.json, north2_map_osm.json, west_map_osm.json, official_route_paths.json	Git
+shuttle_analysis/app/prepare_latest_queue.py	Use latest audited v5 regular cohorts as a conditional queue-inflow prior. Personal route walks use 4.8 km/h. The v5 population walk distribution is kept; this is not a counterfactual replay	정의 read, sha, build / 코드에 명시한 파일 prepared.json.gz, city_operations.json, independent_verification.json, weekday_history.json, weekday_history_extension.json	Git
+shuttle_analysis/app/prepare_shuttle_queue.py	Extend the existing FIFO adapter using the retained v5 Daehak cohorts. Morning commuter and after-midnight cohorts do not exist in the source. Those routes explicitly use phase/headway simul	정의 read, sha, build / 코드에 명시한 파일 auto_queue_inputs.json, shuttle_model_extension.json, prepared.json.gz, .json.gz, independent_verification.json	Git
+shuttle_analysis/app/prepare_town_shuttle.py	Add official Daehak-dong day/night stops without changing frozen v5 inputs. Stop coordinates come from the preserved SNU map routes 40/112. BUSIN's schematic landmarks are road references, n	정의 build / 코드에 명시한 파일 shuttle_network.json, road_geometry.json, network.json, roads_osm.json	Git
+shuttle_analysis/app/prepare_travel_history.py	Build a dated speed prior from preserved Seoul responses, not crowding counts.	정의 main	Git
+shuttle_analysis/app/public/accessibility.html	‘접근성 안내 · 서울대 하교길’에 관한 웹 페이지다.	제목 접근성 안내 · 서울대 하교길	Git
+shuttle_analysis/app/public/app.js	app에 관한 처리와 표시를 구현한다.	정의 normalizePlaceText, searchCampusBuildings, closeBuildingResults, syncOriginSearch, setActivePlace, renderBuildingResults, chooseBuilding, bindOriginSearch	Git
+shuttle_analysis/app/public/assets/fonts/GmarketSans-LICENSE.txt	동봉한 구성 요소의 저작권 및 재배포 조건을 기록한다.	텍스트 286줄	Git
+shuttle_analysis/app/public/assets/fonts/MaterialSymbols-LICENSE.txt	동봉한 구성 요소의 저작권 및 재배포 조건을 기록한다.	텍스트 202줄	Git
+shuttle_analysis/app/public/assets/fonts/Montserrat-OFL.txt	동봉한 구성 요소의 저작권 및 재배포 조건을 기록한다.	텍스트 93줄	Git
+shuttle_analysis/app/public/assets/fonts/NotoSansKR-OFL.txt	동봉한 구성 요소의 저작권 및 재배포 조건을 기록한다.	텍스트 93줄	Git
+shuttle_analysis/app/public/assets/fonts/gmarket-sans-bold.woff	gmarket-sans-bold / 화면 글꼴.	웹 글꼴 / Git 원본	Git
+shuttle_analysis/app/public/assets/fonts/material-symbols-rounded.ttf	material-symbols-rounded / 화면 글꼴.	글꼴 / Git 원본	Git
+shuttle_analysis/app/public/assets/fonts/material-symbols-source.json	material-symbols-source 자료에서 source, documentation, license, icons 항목을 찾아 출처의 내용을 확인한다.	키 source, documentation, license, icons, sha256	Git
+shuttle_analysis/app/public/assets/fonts/montserrat.woff2	montserrat / 화면 글꼴.	웹 글꼴 / Git 원본	Git
+shuttle_analysis/app/public/assets/fonts/noto-sans-kr.woff2	noto-sans-kr / 화면 글꼴.	웹 글꼴 / Git 원본	Git
+shuttle_analysis/app/public/brand.css	brand / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 campus-route, header, brand-icon-image, legal-brand	Git
+shuttle_analysis/app/public/campus-theme.css	campus-theme / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 sidebar, intro, chart-intro, chart-card, hero, campus-methodology	Git
+shuttle_analysis/app/public/campus-theme.js	사이트의 화면 테마를 관리한다.	정의 apply, set	Git
+shuttle_analysis/app/public/docs/shuttle-timetable.pdf	shuttle-timetable / 이름에 표시한 주제의 고정 판형 문서.	PDF 문서 / Git 원본	Git
+shuttle_analysis/app/public/favicon-v2.ico	favicon-v2 / 브라우저나 응용 프로그램 아이콘.	아이콘 / Git 원본	Git
+shuttle_analysis/app/public/favicon.ico	favicon / 브라우저나 응용 프로그램 아이콘.	아이콘 / Git 원본	Git
+shuttle_analysis/app/public/icon.svg	icon / 화면에 그리는 벡터 이미지.	벡터 그림 / Git 원본	Git
+shuttle_analysis/app/public/icons/hagyogil-v2-128.png	hagyogil-v2-128 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 128 × 128 px	Git
+shuttle_analysis/app/public/icons/hagyogil-v2-16.png	hagyogil-v2-16 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 16 × 16 px	Git
+shuttle_analysis/app/public/icons/hagyogil-v2-180.png	hagyogil-v2-180 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 180 × 180 px	Git
+shuttle_analysis/app/public/icons/hagyogil-v2-192.png	hagyogil-v2-192 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 192 × 192 px	Git
+shuttle_analysis/app/public/icons/hagyogil-v2-256.png	hagyogil-v2-256 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 256 × 256 px	Git
+shuttle_analysis/app/public/icons/hagyogil-v2-32.png	hagyogil-v2-32 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 32 × 32 px	Git
+shuttle_analysis/app/public/icons/hagyogil-v2-48.png	hagyogil-v2-48 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 48 × 48 px	Git
+shuttle_analysis/app/public/icons/hagyogil-v2-512.png	hagyogil-v2-512 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 512 × 512 px	Git
+shuttle_analysis/app/public/icons/hagyogil-v2-64.png	hagyogil-v2-64 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 64 × 64 px	Git
+shuttle_analysis/app/public/icons/hagyogil-v2-96.png	hagyogil-v2-96 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 96 × 96 px	Git
+shuttle_analysis/app/public/index.html	‘하교길 · 서울대 경로 비교’에 관한 웹 페이지다.	제목 하교길 · 서울대 경로 비교	Git
+shuttle_analysis/app/public/map.js	map에 관한 처리와 표시를 구현한다.	정의 RouteMap	Git
+shuttle_analysis/app/public/mobile.css	mobile / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 mobile-only, icon-button, mobile-editor, mobile-crowd, origin-search, origin-search-input	Git
+shuttle_analysis/app/public/motion.css	motion / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 motion-ready, campus-route, legal-page, legal-header, legal-content, leaflet-container	Git
+shuttle_analysis/app/public/motion.js	motion에 관한 처리와 표시를 구현한다.	정의 eligible, scan, clearRipple, drop, enter, view, list, route	Git
+shuttle_analysis/app/public/privacy.html	‘개인정보 처리방침 · 서울대 하교길’에 관한 웹 페이지다.	제목 개인정보 처리방침 · 서울대 하교길	Git
+shuttle_analysis/app/public/settings.css	settings / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 skip-link, sr-only, settings-dialog, settings-heading, icon-button, settings-body	Git
+shuttle_analysis/app/public/settings.js	settings에 관한 처리와 표시를 구현한다.	정의 load, applyAccessibility, message, persist, markPresets, render, open, notify	Git
+shuttle_analysis/app/public/site-v2.webmanifest	site-v2 / 웹 앱 설치 이름과 아이콘 등을 정하는 설정.	웹 앱 설정 / Git 원본	Git
+shuttle_analysis/app/public/style.css	style / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 shuttle-option, shuttle, map-top-actions, shuttle-line, shuttle-schematic, shuttle-records	Git
+shuttle_analysis/app/public/vendor/LEAFLET-LICENSE	동봉한 구성 요소의 저작권 및 재배포 조건을 기록한다.	파일 형식 / Git 원본	Git
+shuttle_analysis/app/public/vendor/images/layers-2x.png	지도 마커, 그림자 또는 레이어 선택을 표시하는 Leaflet 이미지다.	PNG 52 × 52 px	Git
+shuttle_analysis/app/public/vendor/images/layers.png	지도 마커, 그림자 또는 레이어 선택을 표시하는 Leaflet 이미지다.	PNG 26 × 26 px	Git
+shuttle_analysis/app/public/vendor/images/marker-icon-2x.png	지도 마커, 그림자 또는 레이어 선택을 표시하는 Leaflet 이미지다.	PNG 50 × 82 px	Git
+shuttle_analysis/app/public/vendor/images/marker-icon.png	지도 마커, 그림자 또는 레이어 선택을 표시하는 Leaflet 이미지다.	PNG 25 × 41 px	Git
+shuttle_analysis/app/public/vendor/images/marker-shadow.png	지도 마커, 그림자 또는 레이어 선택을 표시하는 Leaflet 이미지다.	PNG 41 × 41 px	Git
+shuttle_analysis/app/public/vendor/leaflet.css	leaflet / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 leaflet-pane, leaflet-tile, leaflet-marker-icon, leaflet-marker-shadow, leaflet-tile-container, leaflet-zoom-box	Git
+shuttle_analysis/app/public/vendor/leaflet.js	정류장과 경로를 브라우저 지도에 표시할 때 쓰는 Leaflet 라이브러리다.	정의 et, at, ht, ct, dt, Jt, $t, Qt	Git
+shuttle_analysis/app/public/wide.css	wide / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 wide-only, campus-route, workspace, map-area, header, brand	Git
+shuttle_analysis/app/queue_model_sync.py	Data-only model refresh with last-valid fallback and request-local pinning.	정의 NoRedirect, download, strict_json, LatestQueueModel	Git
+shuttle_analysis/app/queue_readiness.py	Distinguish an actual FIFO entry from a visit cancelled during preparation.	정의 ready_status, has_ready_entry	Git
+shuttle_analysis/app/queue_release.py	Data-only contract for published FIFO queue models. Never executes model code.	정의 encode, digest, release_name, release_time, stamp_model, compatibility, accepted_compatibilities, content_digest	Git
+shuttle_analysis/app/requirements.txt	파이썬 실행에 필요한 패키지를 나열한다.	텍스트 1줄	Git
+shuttle_analysis/app/road_geometry.py	Versioned, directed road geometry. Missing geometry never becomes a chord.	정의 meters, length, project, point_at, slice_path, RoadGeometry, inside, crosses	Git
+shuttle_analysis/app/routing.py	Time-aware route candidates and preference scoring. No invented live arrivals.	정의 distance, normalize, rank_candidates, eligible_departure, retain_ranked, WalkingGraph, finish_candidate, Planner	Git
+shuttle_analysis/app/runtime/20261106_165725_server.stderr.log	20261106_165725_server / 실행 경과와 오류를 추적하기 위한 기록.	빈 파일	Git
+shuttle_analysis/app/runtime/20261106_165725_server.stdout.log	20261106_165725_server / 실행 경과와 오류를 추적하기 위한 기록.	로그 3줄	Git
+shuttle_analysis/app/runtime/20261106_170937_server.stderr.log	20261106_170937_server / 실행 경과와 오류를 추적하기 위한 기록.	빈 파일	Git
+shuttle_analysis/app/runtime/20261106_170937_server.stdout.log	20261106_170937_server / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/app/runtime/20261106_183123_server.stderr.log	20261106_183123_server / 실행 경과와 오류를 추적하기 위한 기록.	빈 파일	Git
+shuttle_analysis/app/runtime/20261106_183123_server.stdout.log	20261106_183123_server / 실행 경과와 오류를 추적하기 위한 기록.	로그 9줄	Git
+shuttle_analysis/app/runtime/20261106_184447_server.stderr.log	20261106_184447_server / 실행 경과와 오류를 추적하기 위한 기록.	빈 파일	Git
+shuttle_analysis/app/runtime/20261106_184447_server.stdout.log	20261106_184447_server / 실행 경과와 오류를 추적하기 위한 기록.	로그 7줄	Git
+shuttle_analysis/app/runtime/README-before-v05.md	‘하교길 · SNU Route Lab v0.2’를 설명하는 문서다.	제목 하교길 · SNU Route Lab v0.2	Git
+shuttle_analysis/app/runtime/api_validation.json	모형이나 화면이 해당 조건을 만족했는지 점검한 자료다.	키 server_health, bus_backend_configured, vehicle_positions, position_routes, live_shuttle_observations, shuttle_schematic_positions_mapped, shuttle_positions_changed_between_captures, shuttle_capture_gap_seconds	Git
+shuttle_analysis/app/runtime/collector-history-2026-11-07.jsonl.gz	collector-history-2026-11-07에 관한 레코드를 담는다. 세부 내용은 구조와 경로에서 확인한다.	행 단위 기록 / Git 원본	Git
+shuttle_analysis/app/runtime/collector_worker_before_v06.mjs	collector_worker_before_v06에 관한 처리와 표시를 구현한다.	정의 gzip, Coordinator, DailyHistory / 참조 snu-bus-observations.jsons.gz	Git
+shuttle_analysis/app/runtime/coverage_validation.json	모형이나 화면이 해당 조건을 만족했는지 점검한 자료다.	키 checked_at, scope, departure, external_calls, cases, connected_cases, total_cases, shuttle_included	Git
+shuttle_analysis/app/runtime/crowd-model-candidate.json	crowd-model-candidate 자료에서 schema, model_id, unit, validation 항목을 찾아 crowd-model-candidate의 내용을 확인한다.	키 schema, model_id, unit, validation	Git
+shuttle_analysis/app/runtime/final_validation.json	모형이나 화면이 해당 조건을 만족했는지 점검한 자료다.	키 checked_at, health, bus_position_count, position_routes, shuttle_record_count, shuttle_has_error, shuttle_stale, shuttle_provider_timestamp	Git
+shuttle_analysis/app/runtime/first_last_20261106_195342/100100250_metadata.json	100100250_metadata 자료에서 error, resultList 항목을 찾아 100100250_metadata의 내용을 확인한다.	키 error, resultList	Git
+shuttle_analysis/app/runtime/first_last_20261106_195342/100100250_stops.json	100100250_stops 자료에서 error, resultList 항목을 찾아 정류장의 내용을 확인한다.	키 error, resultList	Git
+shuttle_analysis/app/runtime/first_last_20261106_195342/100100251_metadata.json	100100251_metadata 자료에서 error, resultList 항목을 찾아 100100251_metadata의 내용을 확인한다.	키 error, resultList	Git
+shuttle_analysis/app/runtime/first_last_20261106_195342/100100251_stops.json	100100251_stops 자료에서 error, resultList 항목을 찾아 정류장의 내용을 확인한다.	키 error, resultList	Git
+shuttle_analysis/app/runtime/first_last_20261106_195342/100100253_metadata.json	100100253_metadata 자료에서 error, resultList 항목을 찾아 100100253_metadata의 내용을 확인한다.	키 error, resultList	Git
+shuttle_analysis/app/runtime/first_last_20261106_195342/100100253_stops.json	100100253_stops 자료에서 error, resultList 항목을 찾아 정류장의 내용을 확인한다.	키 error, resultList	Git
+shuttle_analysis/app/runtime/first_last_20261106_195342/120900011_metadata.json	120900011_metadata 자료에서 error, resultList 항목을 찾아 120900011_metadata의 내용을 확인한다.	키 error, resultList	Git
+shuttle_analysis/app/runtime/first_last_20261106_195342/120900011_stops.json	120900011_stops 자료에서 error, resultList 항목을 찾아 정류장의 내용을 확인한다.	키 error, resultList	Git
+shuttle_analysis/app/runtime/first_last_20261106_195342/120900012_metadata.json	120900012_metadata 자료에서 error, resultList 항목을 찾아 120900012_metadata의 내용을 확인한다.	키 error, resultList	Git
+shuttle_analysis/app/runtime/first_last_20261106_195342/120900012_stops.json	120900012_stops 자료에서 error, resultList 항목을 찾아 정류장의 내용을 확인한다.	키 error, resultList	Git
+shuttle_analysis/app/runtime/first_last_20261106_195342/summary.json	같은 폴더의 분석이나 실행 결과를 주요 지표로 묶은 요약이다.	키 checked_at_kst, source, rows	Git
+shuttle_analysis/app/runtime/operating_policy_activation_2026-11-07.json	operating_policy_activation_2026-11-07 자료에서 captured_at, position_calls_today, position_calls_remaining, position_app_daily_limit 항목을 찾아 operating_policy_activation_2026-11-07의 내용을 확인한다.	키 captured_at, position_calls_today, position_calls_remaining, position_app_daily_limit, collection_policy, next_scheduled_at, enabled, configured	Git
+shuttle_analysis/app/runtime/positions.json	positions 자료에서 captured_at, vehicles, routes, source 항목을 찾아 positions의 내용을 확인한다.	키 captured_at, vehicles, routes, source, errors	Git
+shuttle_analysis/app/runtime/probe_cloud_auth.py	probe_cloud_auth 처리를 수행하는 스크립트다. 호출할 함수와 직접 참조는 근거 열에 적었다.	파이썬 모듈 본문	Git
+shuttle_analysis/app/runtime/probe_cloud_store.py	probe_cloud_store 처리를 수행하는 스크립트다. 호출할 함수와 직접 참조는 근거 열에 적었다.	파이썬 모듈 본문	Git
+shuttle_analysis/app/runtime/server.stderr.log	server / 실행 경과와 오류를 추적하기 위한 기록.	로그 127줄	Git
+shuttle_analysis/app/runtime/server.stdout.log	server / 실행 경과와 오류를 추적하기 위한 기록.	로그 13줄	Git
+shuttle_analysis/app/runtime/shuttle_observation_1.json	shuttle_observation_1 자료에서 captured_at, vehicles, source_url, error 항목을 찾아 셔틀 운행의 내용을 확인한다.	키 captured_at, vehicles, source_url, error, position_kind, provider_timestamp, moved_observations, schematic_anchors	Git
+shuttle_analysis/app/runtime/shuttle_observation_2.json	shuttle_observation_2 자료에서 captured_at, vehicles, source_url, error 항목을 찾아 셔틀 운행의 내용을 확인한다.	키 captured_at, vehicles, source_url, error, position_kind, provider_timestamp, moved_observations, schematic_anchors	Git
+shuttle_analysis/app/runtime/stage-arrivals-request.json	stage-arrivals-request 자료에서 targets 항목을 찾아 stage-arrivals-request의 내용을 확인한다.	키 targets	Git
+shuttle_analysis/app/runtime/stage-arrivals.json	stage-arrivals 자료에서 server_time, stops, observed_ttl_seconds, position_calls_triggered 항목을 찾아 stage-arrivals의 내용을 확인한다.	키 server_time, stops, observed_ttl_seconds, position_calls_triggered	Git
+shuttle_analysis/app/runtime/stage-request.json	stage-request 자료에서 origin_id, destination_id, mode, include_shuttle 항목을 찾아 stage-request의 내용을 확인한다.	키 origin_id, destination_id, mode, include_shuttle, weights	Git
+shuttle_analysis/app/runtime/stage-status.json	stage-status 자료에서 captured_at, service_calls, traffic, historical_traffic 항목을 찾아 stage-status의 내용을 확인한다.	키 captured_at, service_calls, traffic, historical_traffic, travel_history, vehicles, routes, errors	Git
+shuttle_analysis/app/runtime/storage_outage_bootstrap.json	storage_outage_bootstrap 자료에서 title, version, origins, destinations 항목을 찾아 storage_outage_bootstrap의 내용을 확인한다.	키 title, version, origins, destinations, presets, routes, status, map	Git
+shuttle_analysis/app/runtime/storage_outage_plan.json	같은 경로 질의에 반환한 이동 후보를 보존해 추천 결과를 비교한다.	키 candidates, effective_weights, notes, winners, requested_mode, live_predictions_used, generated_at, departure_at	Git
+shuttle_analysis/app/runtime/storage_outage_plan_request.json	storage_outage_plan_request 자료에서 origin_id, destination_id, mode, include_shuttle 항목을 찾아 storage_outage_plan_request의 내용을 확인한다.	키 origin_id, destination_id, mode, include_shuttle	Git
+shuttle_analysis/app/runtime/storage_outage_shuttle.json	storage_outage_shuttle 자료에서 routes, vehicles, captured_at, stale 항목을 찾아 셔틀 운행의 내용을 확인한다.	키 routes, vehicles, captured_at, stale, error, provider_timestamp, source_url, position_kind	Git
+shuttle_analysis/app/runtime/storage_outage_validation.json	모형이나 화면이 해당 조건을 만족했는지 점검한 자료다.	키 deployment_id, url, version, blob_access_enabled, anonymous_bootstrap_ok, position_calls_today, observations_available, observation_write_status	Git
+shuttle_analysis/app/runtime/ui_validation.json	모형이나 화면이 해당 조건을 만족했는지 점검한 자료다.	키 suite, passed, checks, visual_browser_test, real_observations_written	Git
+shuttle_analysis/app/runtime/v06-plan-request.json	v06-plan-request 자료에서 origin_id, destination_id, departure_at, mode 항목을 찾아 v06-plan-request의 내용을 확인한다.	키 origin_id, destination_id, departure_at, mode, include_shuttle, weights	Git
+shuttle_analysis/app/runtime/v061-stage-health.json	v061-stage-health 자료에서 ok, app, version, historical_prediction 항목을 찾아 v061-stage-health의 내용을 확인한다.	키 ok, app, version, historical_prediction, storage	Git
+shuttle_analysis/app/runtime/v070-stage-health.json	v070-stage-health 자료에서 ok, app, version, historical_prediction 항목을 찾아 v070-stage-health의 내용을 확인한다.	키 ok, app, version, historical_prediction, storage	Git
+shuttle_analysis/app/runtime/vercel_blob_sync___init__.py	Synchronous Vercel Blob SDK surface.	정의 put_blob, put_blob, put_blob, get_blob, multipart_upload_blob, stream_blob, head_blob, query_blobs	Git
+shuttle_analysis/app/runtime/vercel_bootstrap.json	vercel_bootstrap 자료에서 title, version, origins, destinations 항목을 찾아 vercel_bootstrap의 내용을 확인한다.	키 title, version, origins, destinations, presets, routes, status, map	Git
+shuttle_analysis/app/runtime/vercel_deployment_validation.json	모형이나 화면이 해당 조건을 만족했는지 점검한 자료다.	키 public_url, deployment_id, team, project, checked_at, anonymous_access, checks, server_key_exposure_found	Git
+shuttle_analysis/app/runtime/vercel_plan.json	같은 경로 질의에 반환한 이동 후보를 보존해 추천 결과를 비교한다.	키 candidates, effective_weights, notes, winners, requested_mode, live_predictions_used, generated_at, departure_at	Git
+shuttle_analysis/app/runtime/vercel_plan_request.json	vercel_plan_request 자료에서 origin_id, destination_id, mode, preset 항목을 찾아 vercel_plan_request의 내용을 확인한다.	키 origin_id, destination_id, mode, preset, include_shuttle	Git
+shuttle_analysis/app/runtime/vercel_positions.json	vercel_positions 자료에서 captured_at, vehicles, routes, source 항목을 찾아 vercel_positions의 내용을 확인한다.	키 captured_at, vehicles, routes, source, errors, server_time, position_calls_today, arrival_calls_today	Git
+shuttle_analysis/app/runtime/vercel_public_check.json	vercel_public_check 자료에서 base_url, anonymous, checked_at, results 항목을 찾아 vercel_public_check의 내용을 확인한다.	키 base_url, anonymous, checked_at, results	Git
+shuttle_analysis/app/runtime/vercel_shuttle.json	vercel_shuttle 자료에서 captured_at, vehicles, source_url, error 항목을 찾아 셔틀 운행의 내용을 확인한다.	키 captured_at, vehicles, source_url, error, position_kind, provider_timestamp, moved_observations, schematic_anchors	Git
+shuttle_analysis/app/runtime/vercel_v2_301_result.json	같은 경로 질의에 반환한 이동 후보를 보존해 추천 결과를 비교한다.	키 candidates, effective_weights, notes, winners, requested_mode, live_predictions_used, generated_at, departure_at	Git
+shuttle_analysis/app/runtime/vercel_v2_admin_result.json	같은 경로 질의에 반환한 이동 후보를 보존해 추천 결과를 비교한다.	키 candidates, effective_weights, notes, winners, requested_mode, live_predictions_used, generated_at, departure_at	Git
+shuttle_analysis/app/runtime/vercel_v2_deployment_validation.json	모형이나 화면이 해당 조건을 만족했는지 점검한 자료다.	키 url, deployment_id, checked_at, anonymous_public_access, version, route_observations, coordinate_origin_request_accepted, coordinate_request_was_test_stop	Git
+shuttle_analysis/app/runtime/vercel_v2_final_301.json	같은 경로 질의에 반환한 이동 후보를 보존해 추천 결과를 비교한다.	키 candidates, effective_weights, notes, winners, requested_mode, live_predictions_used, generated_at, departure_at	Git
+shuttle_analysis/app/runtime/vercel_v2_final_admin.json	같은 경로 질의에 반환한 이동 후보를 보존해 추천 결과를 비교한다.	키 candidates, effective_weights, notes, winners, requested_mode, live_predictions_used, generated_at, departure_at	Git
+shuttle_analysis/app/runtime/vercel_v2_plan_301.json	vercel_v2_plan_301 자료에서 origin_id, destination_id, mode, preset 항목을 찾아 vercel_v2_plan_301의 내용을 확인한다.	키 origin_id, destination_id, mode, preset, include_shuttle	Git
+shuttle_analysis/app/runtime/vercel_v2_plan_admin.json	vercel_v2_plan_admin 자료에서 origin_id, destination_id, mode, preset 항목을 찾아 vercel_v2_plan_admin의 내용을 확인한다.	키 origin_id, destination_id, mode, preset, include_shuttle	Git
+shuttle_analysis/app/runtime/vercel_v2_shuttles.json	vercel_v2_shuttles 자료에서 routes, vehicles, captured_at, stale 항목을 찾아 셔틀 운행의 내용을 확인한다.	키 routes, vehicles, captured_at, stale, error, provider_timestamp, source_url, position_kind	Git
+shuttle_analysis/app/server.py	Local/Vercel backend. Secrets are supplied by server environment or Windows DPAPI.	정의 secret, db_connection, Transit, KakaoWalker, Application, make_handler, main / 코드에 명시한 파일 positions.json, index.html	Git
+shuttle_analysis/app/service_state.py	Storage-outage mode: no Blob traffic and no pretend durable persistence. Only public, keyless lookups use process-local counters and short-lived caches. Keyed API calls stay blocked until a 	정의 PersistenceUnavailable, StoragePausedState	Git
+shuttle_analysis/app/shadow_runtime.py	Signed, snapshot-pinned R comparisons. Never selects a public recommendation. The browser starts a separate request after V11 has rendered. Exact location and walk geometry are transient tic	정의 canonical, shuttle_provider, encode_ticket, decode_ticket, capture_walks, summarize, make_frame, private_clock_module	Git
+shuttle_analysis/app/shadow_shuttle.py	R-only shuttle corrections from completed, interval-censored previous days.	정의 supported, anchor_for, wanted_pairs, ShuttleTravel, ShadowQueue	Git
+shuttle_analysis/app/shadow_transport/__init__.py	Private, opt-in shadow components. Never an active queue feed.	파이썬 모듈 본문	Git
+shuttle_analysis/app/shadow_transport/candidate.json.gz	candidate 자료에서 schema, model_id, dates, network_sha256 항목을 찾아 candidate의 내용을 확인한다.	선두 키 schema, model_id, dates, network_sha256, source_sha256_by_day, settings, recent_weight, miss_cost	Git

@@ -1,0 +1,16 @@
+경로	기능과 의미	확인 근거	보관 위치
+.gitattributes	Git이 파일 형식과 줄 끝을 취급하는 규칙이다.	파일 형식 / Git 원본	Git
+.gitignore	로컬에서 만들어져도 Git에 추가하지 않을 경로를 지정한다.	파일 형식 / Git 원본	Git
+AGENTS.md	‘하교 시뮬레이션을 실행할 때’를 설명하는 문서다.	제목 하교 시뮬레이션을 실행할 때	Git
+README.md	정식 버전, 실행 방법, 과거 모형과 검증 결과를 연결하는 프로젝트 입구다.	제목 서울대 하교길 실험실 · SNU Route Lab	Git
+archive/cleanup-verification.json	정리 뒤 보존 여부를 점검한 기록이다.	키 official_weekday_service_audits_verified, legacy_recreated_case, legacy_uncompressed_sha256, matched_objects_per_case, shuttle_analysis_logical_bytes_before, shuttle_analysis_logical_bytes_after, scope, research_weekday_service_audits_verified	Git
+archive/cleanup.json	저장 공간 정리 작업의 결과다.	키 previous_work_bytes, previous_assets_bytes, exact_uncompressed_removed, exact_uncompressed_bytes, historical_replays_removed, historical_replay_bytes, current_index_bytes, current_assets_bytes	Git
+archive/excluded.csv	공개 보관에서 제외한 경로와 이유를 기록한다.	열 path, reason	Git
+archive/files.csv.gz	보관 당시 원래 경로, 크기, 해시와 ZIP 위치를 연결한다.	열 path, bytes, sha256, storage	Git
+archive/inventory.json	보관 작업 당시 파일 수와 보관 형식별 규모를 요약한다.	키 indexed, git, asset_paths, index_bytes, upload_bytes, parts, v13_input_bytes, excluded	Git
+archive/parts.json	다운로드할 릴리스 묶음별 이름, 크기와 해시를 기록한다.	배열 13개 / 항목 키 name, bytes, sha256	Git
+archive/regenerable_runs.csv.gz	정리한 재생성 가능 실행 기록의 복구 단서를 제공한다.	열 path, bytes, sha256, storage	Git
+archive/replay_copies.csv.gz	압축본에서 복원 가능한 과거 재생 JSON과 해시를 연결한다.	열 path, bytes, sha256	Git
+archive/restore.py	릴리스 ZIP에서 필요한 입력을 원래 경로로 복원하고 해시를 점검한다.	정의 digest, main / 코드에 명시한 파일 input_files.json, .json.gz, files.csv.gz, parts.json	Git
+archive/restore_replays.py	gzip 사본을 풀어 과거 재생 JSON을 복원한다.	정의 restore	Git
+docs/industrial-engineering-methods.md	‘서울대 하교길 실험실에서 사용한 산업공학 기법’를 설명하는 문서다.	제목 서울대 하교길 실험실에서 사용한 산업공학 기법	Git

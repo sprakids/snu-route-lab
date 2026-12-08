@@ -1,0 +1,37 @@
+경로	기능과 의미	확인 근거	보관 위치
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/city-loads.js	재생 시각과 구간에 맞는 V13 차내 인원 예측을 지도에 연결한다.	정의 read, loadCase, vehicleLoad, estimate, renderSelection, updateLoadPanel, describeStop / 참조 -engineering.csv	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/guide.html	정식 지도에 적용한 모형과 출처를 읽는 안내 페이지다.	제목 V13 산정 방법 · 하교길 실험실	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/index.html	정식 V13 지도 진입 페이지다.	제목 하교길 실험실 · 공식 지도 V13	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/peak-fri.json	피크 배차 금요일. 시내 및 마을버스 구간별 시간대 차내 인원 예측을 지도에 제공한다.	키 release, case, date, loads	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/peak-mon.json	피크 배차 월요일. 시내 및 마을버스 구간별 시간대 차내 인원 예측을 지도에 제공한다.	키 release, case, date, loads	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/peak-thu-engineering.csv	피크 배차 목요일. 목요일 제2공학관의 카드 기반 승하차 추정표다.	열 model, date, metric, previous, estimate	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/peak-thu-queues.csv	피크 배차 목요일. 목요일 제2공학관의 차량 도착 및 승차 후 잔류 대기 시나리오다.	열 source_day, route, second, queue_before, board, queue_left, possible_capacity_residual	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/peak-thu.json	피크 배차 목요일. 시내 및 마을버스 구간별 시간대 차내 인원 예측을 지도에 제공한다.	키 release, case, date, loads	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/peak-tue.json	피크 배차 화요일. 시내 및 마을버스 구간별 시간대 차내 인원 예측을 지도에 제공한다.	키 release, case, date, loads	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/peak-wed.json	피크 배차 수요일. 시내 및 마을버스 구간별 시간대 차내 인원 예측을 지도에 제공한다.	키 release, case, date, loads	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/regular-fri.json	기준 배차 금요일. 시내 및 마을버스 구간별 시간대 차내 인원 예측을 지도에 제공한다.	키 release, case, date, loads	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/regular-mon.json	기준 배차 월요일. 시내 및 마을버스 구간별 시간대 차내 인원 예측을 지도에 제공한다.	키 release, case, date, loads	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/regular-thu-engineering.csv	기준 배차 목요일. 목요일 제2공학관의 카드 기반 승하차 추정표다.	열 model, date, metric, previous, estimate	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/regular-thu-queues.csv	기준 배차 목요일. 목요일 제2공학관의 차량 도착 및 승차 후 잔류 대기 시나리오다.	열 source_day, route, second, queue_before, board, queue_left, possible_capacity_residual	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/regular-thu.json	기준 배차 목요일. 시내 및 마을버스 구간별 시간대 차내 인원 예측을 지도에 제공한다.	키 release, case, date, loads	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/regular-tue.json	기준 배차 화요일. 시내 및 마을버스 구간별 시간대 차내 인원 예측을 지도에 제공한다.	키 release, case, date, loads	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/regular-wed.json	기준 배차 수요일. 시내 및 마을버스 구간별 시간대 차내 인원 예측을 지도에 제공한다.	키 release, case, date, loads	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/release.json	공개판의 버전과 제공 자료를 식별하는 배포 명세다.	키 release, family, source, replay, reference_week, unit, routes, edges	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/v12-comparison.csv	정식 V12와 V13의 차내 오차 비교표를 지도 이용자에게 제공한다.	열 dispatch, model, common_cells, sum_actual_means, sum_absolute_errors, wape_pct, mae	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation.css	검증 화면의 표, 색상과 배치를 지정한다.	선택자 validation-filters	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation.js	검증 화면에서 날짜 및 배차별 오차 자료를 불러와 표시한다.	정의 load, syncRoutes, initValidation, chooseValidationStop, updateValidation, render, popupValidation	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation/peak-fri.json	피크 배차 금요일. 해당 요일의 30분 검증 화면용 정류장 오차 집계다.	키 release, case, stops, edges	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation/peak-mon.json	피크 배차 월요일. 해당 요일의 30분 검증 화면용 정류장 오차 집계다.	키 release, case, stops, edges	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation/peak-thu.json	피크 배차 목요일. 해당 요일의 30분 검증 화면용 정류장 오차 집계다.	키 release, case, stops, edges	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation/peak-tue.json	피크 배차 화요일. 해당 요일의 30분 검증 화면용 정류장 오차 집계다.	키 release, case, stops, edges	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation/peak-wed.json	피크 배차 수요일. 해당 요일의 30분 검증 화면용 정류장 오차 집계다.	키 release, case, stops, edges	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation/peak-week.json	해당 배차의 평일 합산 30분 검증 화면용 정류장 오차 집계다.	키 release, case, stops, edges	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation/regular-fri.json	기준 배차 금요일. 해당 요일의 30분 검증 화면용 정류장 오차 집계다.	키 release, case, stops, edges	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation/regular-mon.json	기준 배차 월요일. 해당 요일의 30분 검증 화면용 정류장 오차 집계다.	키 release, case, stops, edges	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation/regular-thu.json	기준 배차 목요일. 해당 요일의 30분 검증 화면용 정류장 오차 집계다.	키 release, case, stops, edges	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation/regular-tue.json	기준 배차 화요일. 해당 요일의 30분 검증 화면용 정류장 오차 집계다.	키 release, case, stops, edges	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation/regular-wed.json	기준 배차 수요일. 해당 요일의 30분 검증 화면용 정류장 오차 집계다.	키 release, case, stops, edges	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation/regular-week.json	해당 배차의 평일 합산 30분 검증 화면용 정류장 오차 집계다.	키 release, case, stops, edges	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation/stop-errors.xlsx	카드 기반 정류장별 오차 집계를 읽을 수 있는 엑셀 통합문서다.	컨테이너 내부 항목 12개	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/validation/tables.zip	정류장, 노선, 시간별 검증표를 함께 내려받는 압축 파일이다.	컨테이너 내부 항목 9개	Git
+shuttle_analysis/simulation_viewer_2026-11-07/deployment/map_V261125170855/public/V261208164932/viewer.js	정식 지도에서 승객, 정류장, 차량의 재생 상태와 사용자 조작을 처리한다.	정의 upperSelected, matchesDestination, showDemand, updateDemand, clearJourney, selectDemand, metres, preparedPath / 참조 map-stats.json, common.json	Git

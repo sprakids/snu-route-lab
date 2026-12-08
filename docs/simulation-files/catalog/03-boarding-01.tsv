@@ -1,0 +1,28 @@
+경로	기능과 의미	확인 근거	보관 위치
+shuttle_analysis/261208161501/README.md	‘제2공학관 19시 승하차 예측 · 연구 모델 R261208161501’를 설명하는 문서다.	제목 제2공학관 19시 승하차 예측 · 연구 모델 R261208161501	Git
+shuttle_analysis/261208161501/forecast.py	Emit the case ledger and its FIFO queue with the same passenger weights.	정의 weighted_queue, scenario, main / 코드에 명시한 파일 .other-alightings.csv, .queue.csv	Git
+shuttle_analysis/261208161501/guarded.py	Point forecasts of fare-paid demand. Use only data released before the forecast date.	정의 data, cells, released, template_days, ride_cell, downstream_grid, keys, background	Git
+shuttle_analysis/261208161501/inputs/20260528.json	해당 일자의 승하차 총량 및 하류 자료를 출처와 연결한 입력이다.	키 day, source, sha256, totals, trips, downstream	Git
+shuttle_analysis/261208161501/inputs/20260604.json	해당 일자의 승하차 총량 및 하류 자료를 출처와 연결한 입력이다.	키 day, source, sha256, totals, trips, downstream	Git
+shuttle_analysis/261208161501/inputs/20260903.json	해당 일자의 승하차 총량 및 하류 자료를 출처와 연결한 입력이다.	키 day, source, sha256, totals, trips, downstream	Git
+shuttle_analysis/261208161501/inputs/20260910.json	해당 일자의 승하차 총량 및 하류 자료를 출처와 연결한 입력이다.	키 day, source, sha256, totals, trips, downstream	Git
+shuttle_analysis/261208161501/inputs/20260917.json	해당 일자의 승하차 총량 및 하류 자료를 출처와 연결한 입력이다.	키 day, source, sha256, totals, trips, downstream	Git
+shuttle_analysis/261208161501/inputs/20261001.json	해당 일자의 승하차 총량 및 하류 자료를 출처와 연결한 입력이다.	키 day, source, sha256, totals, trips, downstream	Git
+shuttle_analysis/261208161501/inputs/20261008.json	해당 일자의 승하차 총량 및 하류 자료를 출처와 연결한 입력이다.	키 day, source, sha256, totals, trips, downstream	Git
+shuttle_analysis/261208161501/inputs/20261015.json	해당 일자의 승하차 총량 및 하류 자료를 출처와 연결한 입력이다.	키 day, source, sha256, totals, trips, downstream	Git
+shuttle_analysis/261208161501/inputs/20261022.json	해당 일자의 승하차 총량 및 하류 자료를 출처와 연결한 입력이다.	키 day, source, sha256, totals, trips, downstream	Git
+shuttle_analysis/261208161501/inputs/20261029.json	해당 일자의 승하차 총량 및 하류 자료를 출처와 연결한 입력이다.	키 day, source, sha256, totals, trips, downstream	Git
+shuttle_analysis/261208161501/inputs/20261105.json	해당 일자의 승하차 총량 및 하류 자료를 출처와 연결한 입력이다.	키 day, source, sha256, totals, trips, downstream	Git
+shuttle_analysis/261208161501/inputs/20261112.json	해당 일자의 승하차 총량 및 하류 자료를 출처와 연결한 입력이다.	키 day, source, sha256, totals, trips, downstream	Git
+shuttle_analysis/261208161501/inputs/20261119.json	해당 일자의 승하차 총량 및 하류 자료를 출처와 연결한 입력이다.	키 day, source, sha256, totals, trips, downstream	Git
+shuttle_analysis/261208161501/inputs/20261126.json	해당 일자의 승하차 총량 및 하류 자료를 출처와 연결한 입력이다.	키 day, source, sha256, totals, trips, downstream	Git
+shuttle_analysis/261208161501/inputs/20261203.json	해당 일자의 승하차 총량 및 하류 자료를 출처와 연결한 입력이다.	키 day, source, sha256, totals, trips, downstream	Git
+shuttle_analysis/261208161501/prepare.py	Extract anonymous counts for testing the engineering-stop R without retaining new raw archives.	정의 compress_counts, extract, prepare / 코드에 명시한 파일 _CARD.csv	Git
+shuttle_analysis/261208161501/reconcile.py	Estimate missing quarter-by-alighting-stop counts from complete same-day margins.	정의 extract_margins, counts, reconcile, write_table / 코드에 명시한 파일 .other-alightings.csv, .margins.csv	Git
+shuttle_analysis/261208161501/results/changed_cells.csv	changed_cells 표. split, mode, date, service 열로 관측 또는 계산 행을 구분해 읽는다.	열 split, mode, date, service, template, metric, actual, old, new	Git
+shuttle_analysis/261208161501/results/conservation.csv	conservation 표. service, template, branch, unchanged_other_legs 열로 관측 또는 계산 행을 구분해 읽는다.	열 service, template, branch, unchanged_other_legs, pilot_boardings, other_origin_mass	Git
+shuttle_analysis/261208161501/results/daily.csv	daily 표. split, mode, date, service 열로 관측 또는 계산 행을 구분해 읽는다.	열 split, mode, date, service, template, actual, old, new, improved	Git
+shuttle_analysis/261208161501/results/metrics.csv	metrics 표. split, mode, date, service 열로 관측 또는 계산 행을 구분해 읽는다.	열 split, mode, date, service, template, metric, n, old_mae, new_mae	Git
+shuttle_analysis/261208161501/results/validation.json	모형이나 화면이 해당 조건을 만족했는지 점검한 자료다.	키 failures, rejected_prior_hour_failures, total_comparisons	Git
+shuttle_analysis/261208161501/test_guarded.py	test_guarded의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 Guards / 코드에 명시한 파일 point.csv, margins.json, od.csv, od.csv.margins.csv	Git
+shuttle_analysis/261208161501/validate.py	Compare old and new forecasts on identical dates, cases, metrics, and information cutoffs.	정의 write, average, main / 코드에 명시한 파일 daily.csv, changed_cells.csv, metrics.csv, conservation.csv, validation.json	Git

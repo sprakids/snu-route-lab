@@ -1,0 +1,138 @@
+경로	기능과 의미	확인 근거	보관 위치
+shuttle_analysis/app/shadow_transport/candidate_runtime.py	Opt-in adapters for an isolated Planner. No active files, network or disk writes.	정의 prevent_duplicate_full_risk, last_passage, ContinuityAdapter, TravelAdapter, common_gate_adapter, install_candidate	Git
+shuttle_analysis/app/shadow_transport/empirical_transport.py	Versioned public entry point for the isolated R261116170142 candidate.	파이썬 모듈 본문	Git
+shuttle_analysis/app/shadow_transport/manifest.json	자료 묶음의 항목이나 버전을 식별하는 목록이다.	키 source_model, shadow_model, operating_model, automatic_promotion, sources, packaged_sources, candidate, parent	Git
+shuttle_analysis/app/shadow_transport/parent.json.gz	parent 자료에서 schema, model_id, dates, network_sha256 항목을 찾아 parent의 내용을 확인한다.	선두 키 schema, model_id, dates, network_sha256, source_sha256, headways, day, at	Git
+shuttle_analysis/app/shadow_transport/parent_transport.py	A dated, opt-in transport candidate. Counts never become seats or student queues.	정의 hour, quantile, summary, period_distance, EmpiricalTransport, make_profile	Git
+shuttle_analysis/app/shadow_transport/policy.json	policy 자료에서 model_id, stage, development_gate, heldout_gate 항목을 찾아 policy의 내용을 확인한다.	키 model_id, stage, development_gate, heldout_gate, shadow_enabled_components, shadow_disabled_components, operating_enabled_components, operating_V11_replaced	Git
+shuttle_analysis/app/shadow_transport/recent_history.py	Bounded causal warm-worker memory; no network calls, disk or quota writes.	정의 TransportHistory, history_rows	Git
+shuttle_analysis/app/shadow_transport/review_runtime.py	Review-only composition: passing child components, preserved parent ride. This adapter does not fit parameters. It supplies the same directed, unflagged gate evidence contract used by the fr	정의 ReviewModel, load_review_model, install_review_candidate / 코드에 명시한 파일 policy.json, candidate.json.gz, parent.json.gz	Git
+shuttle_analysis/app/shadow_transport/transport_v2.py	R261116170142: causal multi-day transport distributions and ordinal decisions.	정의 minute, EmpiricalTransport, make_profile	Git
+shuttle_analysis/app/shuttle.py	Legacy timetable helpers for parked observations; queue estimation lives in automatic_queue.	정의 parked_admin_departure, next_shuttle	Git
+shuttle_analysis/app/shuttle_clock.py	One shared published terminal clock for timetable and capacity simulations.	정의 dispatches	Git
+shuttle_analysis/app/shuttle_live.py	Independent BUSIN live routes; geographic labels are stop areas, not vehicle GPS.	정의 point, locate, LiveShuttle, ShuttleService	Git
+shuttle_analysis/app/shuttle_supply.py	Vehicle supply fixed at the original terminal dispatch, in service-day seconds. Capacity periods start inclusively and last until the next period. Batch windows are [start, end); each vehicl	정의 settings, copy_settings, capacity_at, vehicles, _integer, validate	Git
+shuttle_analysis/app/shuttle_timetable.py	Published service and the prior simulation's waiting model, never live vehicles.	정의 service_day, ShuttleTimetable	Git
+shuttle_analysis/app/shuttle_waiting.py	Use a conditional queue scenario as a scenario, never as an observed line.	정의 WaitingScenario	Git
+shuttle_analysis/app/simulation_kernel.py	Pure standard-library helpers extracted from the frozen v5 model. All time arguments are seconds, distances metres, points [latitude, longitude]. These functions neither query observations n	정의 distance_m, inside_polygon, zones, kinematic_profile, city_segment_seconds, ride_seconds, find_stop_indices, stage_choice	Git
+shuttle_analysis/app/simulation_travel.py	Adapt frozen v5 inputs only to identical directed stops and road segments.	정의 SimulationTravel, modeled_speed_seconds, fifo_opportunity	Git
+shuttle_analysis/app/static/accessibility.html	‘접근성 안내 · 서울대 하교길’에 관한 웹 페이지다.	제목 접근성 안내 · 서울대 하교길	Git
+shuttle_analysis/app/static/app.js	app에 관한 처리와 표시를 구현한다.	정의 normalizePlaceText, searchCampusBuildings, closeBuildingResults, syncOriginSearch, setActivePlace, renderBuildingResults, chooseBuilding, bindOriginSearch	Git
+shuttle_analysis/app/static/assets/fonts/GmarketSans-LICENSE.txt	동봉한 구성 요소의 저작권 및 재배포 조건을 기록한다.	텍스트 286줄	Git
+shuttle_analysis/app/static/assets/fonts/MaterialSymbols-LICENSE.txt	동봉한 구성 요소의 저작권 및 재배포 조건을 기록한다.	텍스트 202줄	Git
+shuttle_analysis/app/static/assets/fonts/Montserrat-OFL.txt	동봉한 구성 요소의 저작권 및 재배포 조건을 기록한다.	텍스트 93줄	Git
+shuttle_analysis/app/static/assets/fonts/NotoSansKR-OFL.txt	동봉한 구성 요소의 저작권 및 재배포 조건을 기록한다.	텍스트 93줄	Git
+shuttle_analysis/app/static/assets/fonts/gmarket-sans-bold.woff	gmarket-sans-bold / 화면 글꼴.	웹 글꼴 / Git 원본	Git
+shuttle_analysis/app/static/assets/fonts/material-symbols-rounded.ttf	material-symbols-rounded / 화면 글꼴.	글꼴 / Git 원본	Git
+shuttle_analysis/app/static/assets/fonts/material-symbols-source.json	material-symbols-source 자료에서 source, documentation, license, icons 항목을 찾아 출처의 내용을 확인한다.	키 source, documentation, license, icons, sha256	Git
+shuttle_analysis/app/static/assets/fonts/montserrat.woff2	montserrat / 화면 글꼴.	웹 글꼴 / Git 원본	Git
+shuttle_analysis/app/static/assets/fonts/noto-sans-kr.woff2	noto-sans-kr / 화면 글꼴.	웹 글꼴 / Git 원본	Git
+shuttle_analysis/app/static/brand.css	brand / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 campus-route, header, brand-icon-image, legal-brand	Git
+shuttle_analysis/app/static/campus-theme.css	campus-theme / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 sidebar, intro, chart-intro, chart-card, hero, campus-methodology	Git
+shuttle_analysis/app/static/campus-theme.js	사이트의 화면 테마를 관리한다.	정의 apply, set	Git
+shuttle_analysis/app/static/docs/shuttle-timetable.pdf	shuttle-timetable / 이름에 표시한 주제의 고정 판형 문서.	PDF 문서 / Git 원본	Git
+shuttle_analysis/app/static/favicon-v2.ico	favicon-v2 / 브라우저나 응용 프로그램 아이콘.	아이콘 / Git 원본	Git
+shuttle_analysis/app/static/favicon.ico	favicon / 브라우저나 응용 프로그램 아이콘.	아이콘 / Git 원본	Git
+shuttle_analysis/app/static/icon.svg	icon / 화면에 그리는 벡터 이미지.	벡터 그림 / Git 원본	Git
+shuttle_analysis/app/static/icons/hagyogil-v2-128.png	hagyogil-v2-128 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 128 × 128 px	Git
+shuttle_analysis/app/static/icons/hagyogil-v2-16.png	hagyogil-v2-16 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 16 × 16 px	Git
+shuttle_analysis/app/static/icons/hagyogil-v2-180.png	hagyogil-v2-180 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 180 × 180 px	Git
+shuttle_analysis/app/static/icons/hagyogil-v2-192.png	hagyogil-v2-192 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 192 × 192 px	Git
+shuttle_analysis/app/static/icons/hagyogil-v2-256.png	hagyogil-v2-256 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 256 × 256 px	Git
+shuttle_analysis/app/static/icons/hagyogil-v2-32.png	hagyogil-v2-32 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 32 × 32 px	Git
+shuttle_analysis/app/static/icons/hagyogil-v2-48.png	hagyogil-v2-48 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 48 × 48 px	Git
+shuttle_analysis/app/static/icons/hagyogil-v2-512.png	hagyogil-v2-512 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 512 × 512 px	Git
+shuttle_analysis/app/static/icons/hagyogil-v2-64.png	hagyogil-v2-64 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 64 × 64 px	Git
+shuttle_analysis/app/static/icons/hagyogil-v2-96.png	hagyogil-v2-96 / 분석 결과 또는 화면 상태를 눈으로 확인하는 그림.	PNG 96 × 96 px	Git
+shuttle_analysis/app/static/index.html	‘하교길 · 서울대 경로 비교’에 관한 웹 페이지다.	제목 하교길 · 서울대 경로 비교	Git
+shuttle_analysis/app/static/map.js	map에 관한 처리와 표시를 구현한다.	정의 RouteMap	Git
+shuttle_analysis/app/static/mobile.css	mobile / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 mobile-only, icon-button, mobile-editor, mobile-crowd, origin-search, origin-search-input	Git
+shuttle_analysis/app/static/motion.css	motion / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 motion-ready, campus-route, legal-page, legal-header, legal-content, leaflet-container	Git
+shuttle_analysis/app/static/motion.js	motion에 관한 처리와 표시를 구현한다.	정의 eligible, scan, clearRipple, drop, enter, view, list, route	Git
+shuttle_analysis/app/static/privacy.html	‘개인정보 처리방침 · 서울대 하교길’에 관한 웹 페이지다.	제목 개인정보 처리방침 · 서울대 하교길	Git
+shuttle_analysis/app/static/settings.css	settings / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 skip-link, sr-only, settings-dialog, settings-heading, icon-button, settings-body	Git
+shuttle_analysis/app/static/settings.js	settings에 관한 처리와 표시를 구현한다.	정의 load, applyAccessibility, message, persist, markPresets, render, open, notify	Git
+shuttle_analysis/app/static/site-v2.webmanifest	site-v2 / 웹 앱 설치 이름과 아이콘 등을 정하는 설정.	웹 앱 설정 / Git 원본	Git
+shuttle_analysis/app/static/style.css	style / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 shuttle-option, shuttle, map-top-actions, shuttle-line, shuttle-schematic, shuttle-records	Git
+shuttle_analysis/app/static/vendor/LEAFLET-LICENSE	동봉한 구성 요소의 저작권 및 재배포 조건을 기록한다.	파일 형식 / Git 원본	Git
+shuttle_analysis/app/static/vendor/images/layers-2x.png	지도 마커, 그림자 또는 레이어 선택을 표시하는 Leaflet 이미지다.	PNG 52 × 52 px	Git
+shuttle_analysis/app/static/vendor/images/layers.png	지도 마커, 그림자 또는 레이어 선택을 표시하는 Leaflet 이미지다.	PNG 26 × 26 px	Git
+shuttle_analysis/app/static/vendor/images/marker-icon-2x.png	지도 마커, 그림자 또는 레이어 선택을 표시하는 Leaflet 이미지다.	PNG 50 × 82 px	Git
+shuttle_analysis/app/static/vendor/images/marker-icon.png	지도 마커, 그림자 또는 레이어 선택을 표시하는 Leaflet 이미지다.	PNG 25 × 41 px	Git
+shuttle_analysis/app/static/vendor/images/marker-shadow.png	지도 마커, 그림자 또는 레이어 선택을 표시하는 Leaflet 이미지다.	PNG 41 × 41 px	Git
+shuttle_analysis/app/static/vendor/leaflet.css	leaflet / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 leaflet-pane, leaflet-tile, leaflet-marker-icon, leaflet-marker-shadow, leaflet-tile-container, leaflet-zoom-box	Git
+shuttle_analysis/app/static/vendor/leaflet.js	정류장과 경로를 브라우저 지도에 표시할 때 쓰는 Leaflet 라이브러리다.	정의 et, at, ht, ct, dt, Jt, $t, Qt	Git
+shuttle_analysis/app/static/wide.css	wide / 해당 화면의 배치, 글자와 표시 상태를 지정하는 스타일시트.	선택자 wide-only, campus-route, workspace, map-area, header, brand	Git
+shuttle_analysis/app/strategies.py	Compare feasible strategies without converting passenger sums into minutes.	정의 strategy_for, summarize, compare_strategies	Git
+shuttle_analysis/app/terminal_wait.py	Per-minute terminal waits from the released V12 replay, on the walking-arrival clock.	정의 finite, TerminalWait / 코드에 명시한 파일 terminal_wait_v12.json	Git
+shuttle_analysis/app/test_adaptive.py	test_adaptive의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 stamp, candidate, DecisionTests, PlannerAdaptiveTests / 코드에 명시한 파일 reference.json	Git
+shuttle_analysis/app/test_all_shuttles.py	셔틀 운행의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 at, AllShuttleTests	Git
+shuttle_analysis/app/test_arrival_preview.py	test_arrival_preview의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 ArrivalPreviewTests	Git
+shuttle_analysis/app/test_automatic_queue.py	줄과 대기의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 stamp, QueueMechanicsTests, AutomaticIntegrationTests	Git
+shuttle_analysis/app/test_build_assets.py	test_build_assets의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 AssetVersionsTests / 코드에 명시한 파일 index.html, privacy.html	Git
+shuttle_analysis/app/test_calculation_performance.py	Speed changes must preserve fresh inputs, isolated searches and path rules.	정의 CalculationPerformanceTests	Git
+shuttle_analysis/app/test_campus_places.py	Official-coordinate integrity and honest building-to-walkway routing coverage.	정의 CampusPlaceTests	Git
+shuttle_analysis/app/test_candidate_search.py	Regressions for late-arriving candidates and the shared observation API limit.	정의 TimeAwareSearchTests	Git
+shuttle_analysis/app/test_city_operations.py	test_city_operations의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 at, fixture, release_data, OperationsClockTests, OperationsReleaseTests / 코드에 명시한 파일 seed.json	Git
+shuttle_analysis/app/test_city_wait.py	대기시간의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 stamp, CityFifoTests, CityWaitTests	Git
+shuttle_analysis/app/test_cloud_store.py	test_cloud_store의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 MemoryCloud, CloudStateTests	Git
+shuttle_analysis/app/test_collector_shuttle_cache.py	셔틀 운행의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 SharedShuttleCacheTests	Git
+shuttle_analysis/app/test_continuity.py	test_continuity의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 stamp, ContinuityTests / 코드에 명시한 파일 model.json	Git
+shuttle_analysis/app/test_destinations.py	Four UI destinations must resolve to official stops and traversable routes.	정의 DestinationTests	Git
+shuttle_analysis/app/test_fixtures/queue_release_v3_contract.py	Data-only contract for published FIFO queue models. Never executes model code.	정의 encode, digest, release_name, release_time, stamp_model, compatibility, content_digest, number	Git
+shuttle_analysis/app/test_fixtures/simulation_kernel.json	simulation_kernel 자료에서 profile_cases, queue_cases, ring_source 항목을 찾아 simulation_kernel의 내용을 확인한다.	키 profile_cases, queue_cases, ring_source	Git
+shuttle_analysis/app/test_historical_forecast.py	예측의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 HistoricalForecastTests / 코드에 명시한 파일 frozen_models.json	Git
+shuttle_analysis/app/test_map.mjs	test_map에 관한 처리와 표시를 구현한다.	정의 RouteMap	Git
+shuttle_analysis/app/test_mobile_ui.mjs	test_mobile_ui에 관한 처리와 표시를 구현한다.	자바스크립트 본문	Git
+shuttle_analysis/app/test_model_validation.py	검증의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 ModelValidationTests / 코드에 명시한 파일 one.jsonl.gz, a.gz, b.gz, unknown.gz, model.json	Git
+shuttle_analysis/app/test_motion.mjs	test_motion에 관한 처리와 표시를 구현한다.	자바스크립트 본문	Git
+shuttle_analysis/app/test_network_replay.py	재생, 교통망의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 stamp, NetworkReleaseTests	Git
+shuttle_analysis/app/test_origin_search.mjs	test_origin_search에 관한 처리와 표시를 구현한다.	자바스크립트 본문	Git
+shuttle_analysis/app/test_prediction_road.py	test_prediction_road의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 PredictionRoadTests	Git
+shuttle_analysis/app/test_queue_model_sync.py	줄과 대기의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 ModelSyncTests / 코드에 명시한 파일 base.json	Git
+shuttle_analysis/app/test_queue_readiness.py	Regression: leaving before preparation must not create an impossible packet.	정의 visit, ReadinessTests	Git
+shuttle_analysis/app/test_routing.py	test_routing의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 candidate, DecisionTests, WalkingTests, LiveShuttleTests, KakaoAdapterTests, ApplicationTests	Git
+shuttle_analysis/app/test_service_state.py	test_service_state의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 StorageOutageTests	Git
+shuttle_analysis/app/test_settings.mjs	test_settings에 관한 처리와 표시를 구현한다.	정의 boot	Git
+shuttle_analysis/app/test_shadow_runtime.py	test_shadow_runtime의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 ShadowTests	Git
+shuttle_analysis/app/test_shuttle_supply.py	Supply regression: original dispatch clocks, separate vehicles and pinned data.	정의 route, upgraded, ShuttleSupplyTests, PublishedSupplyTests	Git
+shuttle_analysis/app/test_shuttle_timetable.py	셔틀 운행의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 stamp, ShuttleTimetableTests	Git
+shuttle_analysis/app/test_shuttles.py	셔틀 운행의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 ShuttleTests	Git
+shuttle_analysis/app/test_simulation_integration.py	test_simulation_integration의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 SimulationIntegrationTests	Git
+shuttle_analysis/app/test_strategy_comparison.py	비교의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 StrategyComparisonTests	Git
+shuttle_analysis/app/test_supply_consumers.py	Active-release capacities in manual FIFO, fallback and reported opportunities.	정의 stamp, SupplyConsumerTests	Git
+shuttle_analysis/app/test_terminal_wait.py	대기시간의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 stamp, TerminalWaitTests / 코드에 명시한 파일 feed.json	Git
+shuttle_analysis/app/test_town_shuttle.py	Regressions for the missing admin -> Daehak-dong timetable route.	정의 at, TownShuttleTests	Git
+shuttle_analysis/app/test_travel_time.py	이동시간의 동작이나 결과를 점검한다. 검사 대상은 정의와 코드 참조에서 확인한다.	정의 TravelTimeTests	Git
+shuttle_analysis/app/test_ui.mjs	test_ui에 관한 처리와 표시를 구현한다.	정의 until, check	Git
+shuttle_analysis/app/test_walking_lookup.py	Visibility lookup acceleration must preserve geometry and blocked endpoints.	정의 network, WalkingLookupTests	Git
+shuttle_analysis/app/test_wide_ui.mjs	test_wide_ui에 관한 처리와 표시를 구현한다.	자바스크립트 본문	Git
+shuttle_analysis/app/travel_time.py	Travel seconds have their own evidence; passenger sums are not travel times.	정의 same_weekday_history, TravelTime, paired_arrival_time	Git
+shuttle_analysis/app/validation.py	Empirical error simulation becomes available only after real observations.	정의 error_summary	Git
+shuttle_analysis/app/vercel.json	이 사이트의 Vercel 배포와 요청 경로 처리를 구성한다.	키 framework, buildCommand, installCommand, outputDirectory, regions, functions, rewrites, headers	Git
+shuttle_analysis/app/verify_coverage.py	Connectivity check only: 13 representative origins x two destinations; no external calls.	코드에 명시한 파일 coverage_validation.json	Git
+shuttle_analysis/app/verify_shadow_http.py	Exercise V11 -> signed ticket -> R -> Durable Object comparison archive.	정의 call, main	Git
+shuttle_analysis/app/verify_shadow_local.py	Local integration server; immutable V11 input and zero Seoul/Kakao polling.	정의 LocalHandler	Git
+shuttle_analysis/app/verify_shadow_operation.py	End-to-end transport integration on real campus paths, with no provider polls. The V11 input is the immutable public release. Empty/frozen observations below are integration fixtures; the re	정의 main / 코드에 명시한 파일 V11_261110162302.json, integration_check.json	Git
+shuttle_analysis/app/walking_profile.py	User-selected average walking pace across the complete walking route.	정의 seconds, info	Git
+shuttle_analysis/collector/.gitignore	로컬에서 만들어져도 Git에 추가하지 않을 경로를 지정한다.	파일 형식 / Git 원본	Git
+shuttle_analysis/collector/collector.test.mjs	collector에 관한 처리와 표시를 구현한다.	정의 context	Git
+shuttle_analysis/collector/demand.json	수요에 관한 레코드를 담는다. 세부 내용은 구조와 경로에서 확인한다.	식별자별 항목 7개	Git
+shuttle_analysis/collector/demand_provenance.json	demand_provenance 자료에서 history_model, history_unit, class_source, class_unit 항목을 찾아 수요의 내용을 확인한다.	키 history_model, history_unit, class_source, class_unit, class_scenario, observed_passengers, unavailable_weekend_history, normalization	Git
+shuttle_analysis/collector/export_history.py	Owner-only gzip export, before the 30-day raw retention deadline.	정의 credentials	Git
+shuttle_analysis/collector/package-lock.json	설치할 자바스크립트 패키지 버전을 잠가 다른 컴퓨터에서 재현하도록 한다.	키 name, lockfileVersion, requires, packages	Git
+shuttle_analysis/collector/package.json	자바스크립트 프로젝트의 실행 명령과 패키지 정보를 정의한다.	키 name, private, type, scripts, devDependencies	Git
+shuttle_analysis/collector/packed_stats.mjs	packed_stats에 관한 처리와 표시를 구현한다.	정의 updatePacked, crowdSummary, headwaySummary, travelSummary	Git
+shuttle_analysis/collector/packed_stats.test.mjs	packed_stats에 관한 처리와 표시를 구현한다.	자바스크립트 본문	Git
+shuttle_analysis/collector/policy_v2.mjs	policy_v2에 관한 처리와 표시를 구현한다.	정의 operatingPolicy, batchCalendar	Git
+shuttle_analysis/collector/prepare_demand.py	Demand is a scheduling proxy, never a vehicle crowding grade.	정의 main / 코드에 명시한 파일 demand.json, demand_provenance.json	Git
+shuttle_analysis/collector/route_stops.json	노선, 정류장에 관한 레코드를 담는다. 세부 내용은 구조와 경로에서 확인한다.	식별자별 항목 8개	Git
+shuttle_analysis/collector/schedule.mjs	schedule에 관한 처리와 표시를 구현한다.	정의 kstDay, dayStart, allocate, demand, schedule, chooseRoute, allowedReservation	Git
+shuttle_analysis/collector/shuttle_catalog.json	shuttle_catalog 자료에서 routes, schema, source_sha256 항목을 찾아 셔틀 운행의 내용을 확인한다.	키 routes, schema, source_sha256	Git
+shuttle_analysis/collector/shuttle_collection.mjs	셔틀 운행에 관한 처리와 표시를 구현한다.	정의 ShuttleCollection / 참조 .jsons.gz	Git
+shuttle_analysis/collector/shuttle_stats.mjs	셔틀 운행에 관한 처리와 표시를 구현한다.	정의 cadence, shuttleSlot, nextShuttleAt, locate, parseShuttle, add, updateShuttleStats, recordingRows	Git
+shuttle_analysis/collector/shuttle_stats.test.mjs	셔틀 운행에 관한 처리와 표시를 구현한다.	정의 feed	Git
+shuttle_analysis/collector/sql_meter.mjs	sql_meter에 관한 처리와 표시를 구현한다.	정의 meteredSql	Git
+shuttle_analysis/collector/train_model.py	Date-held-out evaluation. Writes a candidate; never silently deploys a model. Inputs: private daily gzip NDJSON exports. No passenger sums become crowd grades. The first observation in each 	정의 load, passages, fit, evaluate, train	Git
+shuttle_analysis/collector/worker.mjs	worker에 관한 처리와 표시를 구현한다.	정의 gzip, Coordinator, DailyHistory / 참조 snu-bus-observations.jsons.gz	Git
+shuttle_analysis/collector/wrangler.jsonc	wrangler.jsonc — 설정. 해당 폴더의 구성 및 보존 상태를 해석할 때 참조한다.	설정 / Git 원본	Git
