@@ -22,10 +22,19 @@ def main():
     parser=ArgumentParser(description=__doc__)
     parser.add_argument("parts_folder",type=Path,help="Folder containing downloaded work-*.zip files")
     parser.add_argument("--prefix",action="append",default=[],help="Only restore paths starting with this project-relative prefix")
-    parser.add_argument("--inputs",choices=[s+"-"+d for s in ("peak","regular") for d in ("mon","tue","wed","thu","fri")],help="Restore only files read to calculate this research model weekday and timetable")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--inputs",choices=[s+"-"+d for s in ("peak","regular") for d in ("mon","tue","wed","thu","fri")],help="Restore only files read to calculate this research model weekday and timetable")
+    selection.add_argument("--v13", action="store_true", help="Restore the eleven frozen inputs used by official V261208164932")
     parser.add_argument("--list",action="store_true",help="List required archive parts without writing files")
     args=parser.parse_args()
     needed=None
+    if args.v13:
+        if args.prefix:
+            parser.error("--v13 restores a complete input set and cannot be combined with --prefix")
+        base = "shuttle_analysis/261127183058/runs/V13"
+        cases = [f"{service}-{day}" for service in ("regular", "peak") for day in ("mon", "tue", "wed", "thu", "fri")]
+        needed = {f"{base}/{case}/audit-{case}.json.gz" for case in cases}
+        needed.add(f"{base}/peak-thu/common.json.gz")
     if args.inputs:
         log=ROOT/"shuttle_analysis/261127183058/runs/V13"/args.inputs/"input_files.json"
         needed=set(json.loads(log.read_bytes()))
@@ -43,6 +52,8 @@ def main():
                 continue
             if row["storage"] not in meta:raise ValueError("Unexpected archive part")
             files[row["storage"]].append((dest,row))
+    if args.v13 and sum(map(len, files.values())) != len(needed):
+        raise ValueError("Incomplete official V13 input index")
     if args.list:
         for n in sorted(files):print(n,meta[n]["bytes"],len(files[n]))
         return

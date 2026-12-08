@@ -1,6 +1,8 @@
 # 공식 하교길 지도 V12 (V261125170855)
 
-[공개 지도](https://snu-shuttle-simulation.vercel.app/) · [화요일 15:23 행정관](https://snu-shuttle-simulation.vercel.app/?day=tue&scenario=peak&minute=923) · [V11 지도](https://snu-shuttle-simulation.vercel.app/v11.html) · [실측 비교](결과.md) · [1분 안의 범위](현장비교.csv)
+**새 시뮬레이션과 정책 비교는 차내 인원 예측 오차가 줄어든 정식 V13(`V261208164932`)으로 실행해 주세요.** 이 폴더에는 V12의 셔틀 승차와 정류장 대기열을 재현하는 자료가 있습니다. [V13 실행 안내](../261208164932/README.md#사용) / [V12와 V13 오차 비교](../261208164932/v12_direct_comparison.csv)
+
+[V12 보관 지도](https://snu-shuttle-simulation.vercel.app/V261125170855/) / [V12 화요일 15:23 행정관](https://snu-shuttle-simulation.vercel.app/V261125170855/?day=tue&scenario=peak&minute=923) / [V11 지도](https://snu-shuttle-simulation.vercel.app/v11.html) / [실측 비교](결과.md) / [1분 안의 범위](현장비교.csv)
 
 2026년 11월 25일 연구 모형 `R261125170855`를 공식 V12로 승격했다. 길찾기에 제공하는 평일 행정관 서울대입구역행·대학동행 자료는 정류장 도착 후 승차까지와 승차 후 출발까지의 모의 시간을 구분한다. [길찾기 자료](publication/routing-feed.json) · [공개 주소 검산](publication/live_http.json) · [데스크톱·모바일 확인](publication/live_browser.json)
 

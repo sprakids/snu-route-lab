@@ -1,5 +1,9 @@
 # 하교길 실험실
 
+**새 시뮬레이션과 정책 비교에는 정식 V13(`V261208164932`)을 사용해 주세요.** 피크 배차에서 차량당 차내 인원 평균절대오차가 V12 8.07명에서 V13 2.62명으로 줄었습니다. 지도는 월~금 기준 배차와 피크 배차를 제공하고, 학생의 이동과 셔틀 대기열은 V12 재생 자료를 읽습니다. [V13 지도](https://snu-shuttle-simulation.vercel.app/) / [실행 방법과 검증 원표](../261208164932/README.md) / [지도 파일](deployment/map_V261125170855/public/V261208164932)
+
+## 11월 지도 개발 기록
+
 2026년 11월 25일 공개 지도의 기본 모형을 **V12 (V261125170855)**로 승격했다. 길찾기에 제공하는 행정관 두 통학 노선의 대기 자료에는 승차 전과 승차 후 출발까지의 시간이 들어 있다. [현재 지도](https://snu-shuttle-simulation.vercel.app/) · [공식 설명서](https://snu-shuttle-simulation.vercel.app/model-guide.html) · [길찾기용 자료](https://snu-shuttle-simulation.vercel.app/V261125170855/routing-feed.json) · [원본과 배포 검산](../261125170855/README.md) · [V11 비교 지도](https://snu-shuttle-simulation.vercel.app/v11.html)
 
 ## v5 시내버스 정원과 평일 운행계획 개발 기록

@@ -1,4 +1,4 @@
-"""Serve the published V12 site and its companion data from a local checkout."""
+"""Serve the official V13 map, its V12 replay and companion data from a local checkout."""
 import argparse
 import json
 import re
